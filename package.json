@@ -1,0 +1,26 @@
+{
+  "name": "nara-hanspell-engine",
+  "version": "0.1.0",
+  "description": "폐쇄망용 한국어 맞춤법·띄어쓰기 검사 엔진(Kiwi + Hunspell + 규칙). 외부 인터넷 없이 동작합니다.",
+  "type": "module",
+  "private": true,
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node test/run-tests.js",
+    "eval": "node test/evaluate.js",
+    "fetch-model": "node scripts/fetch-model.js",
+    "pack:offline": "node scripts/pack-offline.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "hunspell-asm": "4.0.2",
+    "hunspell-dict-ko": "0.1.0",
+    "kiwi-nlp": "0.26.0"
+  }
+}

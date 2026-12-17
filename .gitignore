@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# Kiwi 모델 파일(약 127MB)은 git에 넣지 않습니다. `npm run fetch-model`로 받습니다.
+models/kiwi/
+*.log
+.DS_Store

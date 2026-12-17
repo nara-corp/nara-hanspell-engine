@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맞춤법 엔진 시험</title>
+<style>
+  :root { --bg: #eef1f5; --paper: #fff; --text: #1a1f27; --muted: #566070; --line: #cfd5de; --brand: #1d3f73; --err: #e0161e; --ok: #11733e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Malgun Gothic", "맑은 고딕", sans-serif; background: var(--bg); color: var(--text); font-size: 15px; }
+  header { background: var(--brand); color: #fff; padding: 12px 20px; display: flex; gap: 12px; align-items: center; }
+  header b { font-size: 17px; flex: 1; }
+  header span { font-size: 13px; opacity: .85; }
+  main { max-width: 1100px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 360px; gap: 16px; }
+  .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+  textarea { width: 100%; min-height: 240px; border: 1px solid var(--line); border-radius: 4px; padding: 10px; font: 16px/1.8 "Batang", "바탕", serif; resize: vertical; }
+  .out { margin-top: 12px; font: 16px/1.9 "Batang", "바탕", serif; white-space: pre-wrap; word-break: keep-all; min-height: 60px; }
+  .out mark { background: none; text-decoration: underline wavy var(--err); text-underline-offset: 5px; text-decoration-skip-ink: none; cursor: help; }
+  button { height: 38px; padding: 0 18px; border: 0; border-radius: 5px; background: var(--brand); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; color: var(--muted); font-size: 14px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { border-bottom: 1px solid var(--line); padding: 8px 2px; font-size: 14px; }
+  li .w { color: var(--err); font-weight: 700; } li .s { color: var(--ok); font-weight: 700; }
+  li .m { color: var(--muted); font-size: 13px; }
+  h3 { margin: 0 0 8px; font-size: 15px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><b>맞춤법 엔진 시험 화면</b><span id="st">확인 중…</span></header>
+<main>
+  <section class="paper">
+    <textarea id="t">오늘 회의는 몇일에 열리나요? 담당자의 역활을 분명히 정해야한다.
+신청서를 제출하면 됩니다. 그러면 처리가 되요. 아버지가방에들어가신다.
+보고서를 작셩하엿다. 합격율이 높아졌다. 그 일은 내가 할수있다.</textarea>
+    <div class="row"><button id="go">검사하기 (Ctrl+Enter)</button><span id="took"></span></div>
+    <div class="out" id="out"></div>
+  </section>
+  <aside class="paper"><h3>검사 결과</h3><ul id="list"></ul></aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+fetch('health').then((r) => r.json()).then((j) => { $('st').textContent = j.ok ? `엔진 ${j.version} 준비됨 · 사용자 사전 ${j.userWords}개` : (j.error || '엔진 준비 중'); }).catch(() => { $('st').textContent = '서버에 연결할 수 없습니다'; });
+async function run() {
+  const text = $('t').value;
+  const r = await fetch('check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+  const j = await r.json();
+  if (!r.ok) { $('took').textContent = j.error; return; }
+  $('took').textContent = `${j.errors.length}건 · ${j.took}ms`;
+  let html = '', pos = 0;
+  for (const e of j.errors) {
+    html += esc(text.slice(pos, e.start)) + `<mark title="${esc(`${e.original} → ${e.suggestions[0] ?? ''}\n${e.message}`)}">${esc(text.slice(e.start, e.end))}</mark>`;
+    pos = e.end;
+  }
+  $('out').innerHTML = html + esc(text.slice(pos));
+  $('list').innerHTML = j.errors.map((e) => `<li><span class="w">${esc(e.original)}</span> → <span class="s">${esc(e.suggestions.join(', ') || '(확인 필요)')}</span><br><span class="m">${esc(e.category)} · ${esc(e.message)}</span></li>`).join('') || '<li>틀린 곳이 없습니다.</li>';
+}
+$('go').onclick = run;
+$('t').addEventListener('keydown', (e) => { if (e.ctrlKey && e.key === 'Enter') run(); });
+</script>
+</body>
+</html>
