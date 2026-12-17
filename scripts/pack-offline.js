@@ -19,7 +19,7 @@ fs.rmSync(path.join(ROOT, 'dist'), { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 const copy = (rel) => fs.cpSync(path.join(ROOT, rel), path.join(OUT, rel), { recursive: true });
-['src', 'server', 'dict', 'models', 'package.json', 'README.md', 'THIRD_PARTY_NOTICES.md', 'start.bat', 'start.sh'].forEach(copy);
+['src', 'server', 'dict', 'models', 'licenses', 'package.json', 'README.md', 'THIRD_PARTY_NOTICES.md', 'start.bat', 'start.sh'].forEach(copy);
 
 // 실행에 필요한 패키지만 복사(의존성은 모두 순수 JS·WASM이라 운영체제와 무관)
 const deps = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).dependencies);

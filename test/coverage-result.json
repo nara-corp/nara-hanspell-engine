@@ -1,0 +1,1496 @@
+{
+  "measuredAt": "2026-12-17T05:59:07.065Z",
+  "categories": {
+    "01 소리대로 적기": {
+      "n": 7,
+      "found": 6,
+      "fixed": 5,
+      "falses": 0,
+      "sentences": 7
+    },
+    "02 모음·두음 법칙": {
+      "n": 6,
+      "found": 5,
+      "fixed": 3,
+      "falses": 0,
+      "sentences": 6
+    },
+    "03 어간·어미": {
+      "n": 7,
+      "found": 5,
+      "fixed": 2,
+      "falses": 0,
+      "sentences": 7
+    },
+    "04 -이/-히": {
+      "n": 6,
+      "found": 5,
+      "fixed": 3,
+      "falses": 0,
+      "sentences": 6
+    },
+    "05 사이시옷": {
+      "n": 7,
+      "found": 2,
+      "fixed": 1,
+      "falses": 0,
+      "sentences": 7
+    },
+    "06 준말": {
+      "n": 5,
+      "found": 5,
+      "fixed": 4,
+      "falses": 0,
+      "sentences": 5
+    },
+    "07 표준어": {
+      "n": 7,
+      "found": 6,
+      "fixed": 5,
+      "falses": 0,
+      "sentences": 7
+    },
+    "08 외래어 표기": {
+      "n": 7,
+      "found": 4,
+      "fixed": 3,
+      "falses": 1,
+      "sentences": 7
+    },
+    "09 띄어쓰기-의존명사": {
+      "n": 7,
+      "found": 6,
+      "fixed": 3,
+      "falses": 0,
+      "sentences": 7
+    },
+    "10 띄어쓰기-보조 용언": {
+      "n": 4,
+      "found": 4,
+      "fixed": 3,
+      "falses": 0,
+      "sentences": 4
+    },
+    "11 띄어쓰기-조사": {
+      "n": 3,
+      "found": 1,
+      "fixed": 1,
+      "falses": 0,
+      "sentences": 3
+    },
+    "12 띄어쓰기-단위": {
+      "n": 3,
+      "found": 2,
+      "fixed": 0,
+      "falses": 0,
+      "sentences": 3
+    },
+    "13 띄어쓰기-붙여 쓸 말": {
+      "n": 5,
+      "found": 1,
+      "fixed": 1,
+      "falses": 0,
+      "sentences": 5
+    },
+    "14 문맥 혼동어": {
+      "n": 10,
+      "found": 1,
+      "fixed": 1,
+      "falses": 0,
+      "sentences": 10
+    },
+    "15 문장 부호": {
+      "n": 4,
+      "found": 4,
+      "fixed": 3,
+      "falses": 0,
+      "sentences": 3
+    },
+    "16 자판 오타": {
+      "n": 6,
+      "found": 6,
+      "fixed": 6,
+      "falses": 0,
+      "sentences": 6
+    },
+    "99 맞는 문장": {
+      "n": 0,
+      "found": 0,
+      "fixed": 0,
+      "falses": 2,
+      "sentences": 30
+    }
+  },
+  "detail": [
+    {
+      "cat": "01 소리대로 적기",
+      "text": "아침에 깍뚜기를 먹었다.",
+      "results": [
+        {
+          "wrong": "깍뚜기를",
+          "right": "깍두기를",
+          "status": "fixed",
+          "engine": "깍뚜기를→깍두기를"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "01 소리대로 적기",
+      "text": "오늘은 몹씨 춥다.",
+      "results": [
+        {
+          "wrong": "몹씨",
+          "right": "몹시",
+          "status": "fixed",
+          "engine": "몹씨→몹시"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "01 소리대로 적기",
+      "text": "새해 첫날 해도지를 보러 갔다.",
+      "results": [
+        {
+          "wrong": "해도지를",
+          "right": "해돋이를",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "01 소리대로 적기",
+      "text": "가방에 짐을 잔득 넣었다.",
+      "results": [
+        {
+          "wrong": "잔득",
+          "right": "잔뜩",
+          "status": "fixed",
+          "engine": "잔득→잔뜩,잔들"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "01 소리대로 적기",
+      "text": "회의장이 법썩이었다.",
+      "results": [
+        {
+          "wrong": "법썩이었다",
+          "right": "법석이었다",
+          "status": "fixed",
+          "engine": "법썩이었다→법석이었다,법적이었다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "01 소리대로 적기",
+      "text": "그림을 꺼꾸로 걸었다.",
+      "results": [
+        {
+          "wrong": "꺼꾸로",
+          "right": "거꾸로",
+          "status": "fixed",
+          "engine": "꺼꾸로→거꾸로"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "01 소리대로 적기",
+      "text": "옷차림이 산듯하다.",
+      "results": [
+        {
+          "wrong": "산듯하다",
+          "right": "산뜻하다",
+          "status": "found",
+          "engine": "산듯하다→산 듯하다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "02 모음·두음 법칙",
+      "text": "남여 직원 모두 참석하였다.",
+      "results": [
+        {
+          "wrong": "남여",
+          "right": "남녀",
+          "status": "found",
+          "engine": "남여→나며,남녀,남아,남이,남에"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "02 모음·두음 법칙",
+      "text": "그는 늠늠한 모습으로 섰다.",
+      "results": [
+        {
+          "wrong": "늠늠한",
+          "right": "늠름한",
+          "status": "fixed",
+          "engine": "늠늠한→늠름한"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "02 모음·두음 법칙",
+      "text": "분위기가 냉냉하였다.",
+      "results": [
+        {
+          "wrong": "냉냉하였다",
+          "right": "냉랭하였다",
+          "status": "fixed",
+          "engine": "냉냉하였다→냉랭하였다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "02 모음·두음 법칙",
+      "text": "이번 사업의 실패률을 분석하였다.",
+      "results": [
+        {
+          "wrong": "실패률을",
+          "right": "실패율을",
+          "status": "fixed",
+          "engine": "패률→패율"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "02 모음·두음 법칙",
+      "text": "그는 히망을 잃지 않았다.",
+      "results": [
+        {
+          "wrong": "히망을",
+          "right": "희망을",
+          "status": "found",
+          "engine": "히망을→허망을,희망을,지망을,피망을"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "02 모음·두음 법칙",
+      "text": "내년 년도별 계획을 세웠다.",
+      "results": [
+        {
+          "wrong": "년도별",
+          "right": "연도별",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "03 어간·어미",
+      "text": "하늘을 날으는 새를 보았다.",
+      "results": [
+        {
+          "wrong": "날으는",
+          "right": "나는",
+          "status": "found",
+          "engine": "날으는→나르는,날에는"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "03 어간·어미",
+      "text": "거칠은 표면을 다듬었다.",
+      "results": [
+        {
+          "wrong": "거칠은",
+          "right": "거친",
+          "status": "fixed",
+          "engine": "거칠은→거친"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "03 어간·어미",
+      "text": "녹슬은 자물쇠를 바꾸었다.",
+      "results": [
+        {
+          "wrong": "녹슬은",
+          "right": "녹슨",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "03 어간·어미",
+      "text": "담당자가 또 바꼈다.",
+      "results": [
+        {
+          "wrong": "바꼈다",
+          "right": "바뀌었다",
+          "status": "found",
+          "engine": "바꼈다→베꼈다,바꿨다,바였다,아꼈다,바셨다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "03 어간·어미",
+      "text": "생각컨대 이 방법이 옳다.",
+      "results": [
+        {
+          "wrong": "생각컨대",
+          "right": "생각건대",
+          "status": "found",
+          "engine": "생각컨대→생각하건대"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "03 어간·어미",
+      "text": "그는 서슴치 않고 대답했다.",
+      "results": [
+        {
+          "wrong": "서슴치",
+          "right": "서슴지",
+          "status": "fixed",
+          "engine": "서슴치→서슴지"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "03 어간·어미",
+      "text": "벽을 부셔 버렸다.",
+      "results": [
+        {
+          "wrong": "부셔",
+          "right": "부숴",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "04 -이/-히",
+      "text": "아이가 가까히 다가왔다.",
+      "results": [
+        {
+          "wrong": "가까히",
+          "right": "가까이",
+          "status": "fixed",
+          "engine": "가까히→가까이"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "04 -이/-히",
+      "text": "서류를 깊숙히 넣어 두었다.",
+      "results": [
+        {
+          "wrong": "깊숙히",
+          "right": "깊숙이",
+          "status": "found",
+          "engine": "깊숙히→깊숙해,깊숙이,깊숙기,깊숙지"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "04 -이/-히",
+      "text": "그는 각별이 신경을 썼다.",
+      "results": [
+        {
+          "wrong": "각별이",
+          "right": "각별히",
+          "status": "found",
+          "engine": "각별이→작별이,각별히,각별치,각별키"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "04 -이/-히",
+      "text": "문제를 꼼꼼이 살폈다.",
+      "results": [
+        {
+          "wrong": "꼼꼼이",
+          "right": "꼼꼼히",
+          "status": "fixed",
+          "engine": "꼼꼼이→꼼꼼히"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "04 -이/-히",
+      "text": "그 일은 번번히 실패했다.",
+      "results": [
+        {
+          "wrong": "번번히",
+          "right": "번번이",
+          "status": "fixed",
+          "engine": "번번히→번번이"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "04 -이/-히",
+      "text": "고객을 극진이 대접했다.",
+      "results": [
+        {
+          "wrong": "극진이",
+          "right": "극진히",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "05 사이시옷",
+      "text": "아이들이 등교길에 나섰다.",
+      "results": [
+        {
+          "wrong": "등교길에",
+          "right": "등굣길에",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "05 사이시옷",
+      "text": "장마비가 계속 내렸다.",
+      "results": [
+        {
+          "wrong": "장마비가",
+          "right": "장맛비가",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "05 사이시옷",
+      "text": "아침에 북어국을 먹었다.",
+      "results": [
+        {
+          "wrong": "북어국을",
+          "right": "북엇국을",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "05 사이시옷",
+      "text": "측정값 가운데 최대값을 구하였다.",
+      "results": [
+        {
+          "wrong": "최대값을",
+          "right": "최댓값을",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "05 사이시옷",
+      "text": "전세집을 구하고 있다.",
+      "results": [
+        {
+          "wrong": "전세집을",
+          "right": "전셋집을",
+          "status": "found",
+          "engine": "전세집을→전세 집을"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "05 사이시옷",
+      "text": "나무잎이 떨어진다.",
+      "results": [
+        {
+          "wrong": "나무잎이",
+          "right": "나뭇잎이",
+          "status": "fixed",
+          "engine": "나무잎이→나뭇잎이,나무임이"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "05 사이시옷",
+      "text": "사용 회수를 줄였다.",
+      "results": [
+        {
+          "wrong": "회수를",
+          "right": "횟수를",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "06 준말",
+      "text": "내일 뵈요.",
+      "results": [
+        {
+          "wrong": "뵈요",
+          "right": "봬요",
+          "status": "fixed",
+          "engine": "뵈요→봬요,바요,비요,뵈오,보요"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "06 준말",
+      "text": "엇그제 만난 사람이다.",
+      "results": [
+        {
+          "wrong": "엇그제",
+          "right": "엊그제",
+          "status": "fixed",
+          "engine": "엇그제→엊그제"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "06 준말",
+      "text": "그 일은 잘 됬어요.",
+      "results": [
+        {
+          "wrong": "됬어요",
+          "right": "됐어요",
+          "status": "fixed",
+          "engine": "됬→됐"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "06 준말",
+      "text": "이제 다 되요.",
+      "results": [
+        {
+          "wrong": "되요",
+          "right": "돼요",
+          "status": "fixed",
+          "engine": "되요→돼요"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "06 준말",
+      "text": "바람을 쐬였다.",
+      "results": [
+        {
+          "wrong": "쐬였다",
+          "right": "쐬었다",
+          "status": "found",
+          "engine": "쐬였다→쇠였다,싸였다,씨였다,쓰였다,쏘였다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "07 표준어",
+      "text": "밭에서 상치를 뜯었다.",
+      "results": [
+        {
+          "wrong": "상치를",
+          "right": "상추를",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "07 표준어",
+      "text": "토끼가 깡총깡총 뛴다.",
+      "results": [
+        {
+          "wrong": "깡총깡총",
+          "right": "깡충깡충",
+          "status": "fixed",
+          "engine": "깡총깡총→깡충깡충"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "07 표준어",
+      "text": "그 둘은 쌍동이다.",
+      "results": [
+        {
+          "wrong": "쌍동이다",
+          "right": "쌍둥이다",
+          "status": "found",
+          "engine": "쌍동이다→상동이다,쌍둥이다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "07 표준어",
+      "text": "멀리 아지랭이가 피어올랐다.",
+      "results": [
+        {
+          "wrong": "아지랭이가",
+          "right": "아지랑이가",
+          "status": "fixed",
+          "engine": "아지랭이가→아지랑이가"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "07 표준어",
+      "text": "위험을 무릎쓰고 나섰다.",
+      "results": [
+        {
+          "wrong": "무릎쓰고",
+          "right": "무릅쓰고",
+          "status": "fixed",
+          "engine": "무릎쓰고→무릅쓰고"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "07 표준어",
+      "text": "웃사람을 공경해야 한다.",
+      "results": [
+        {
+          "wrong": "웃사람을",
+          "right": "윗사람을",
+          "status": "fixed",
+          "engine": "웃사람을→윗사람을,뭇사람을"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "07 표준어",
+      "text": "숫놈 한 마리가 있다.",
+      "results": [
+        {
+          "wrong": "숫놈",
+          "right": "수놈",
+          "status": "fixed",
+          "engine": "숫놈→수놈"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "08 외래어 표기",
+      "text": "메세지를 보냈다.",
+      "results": [
+        {
+          "wrong": "메세지를",
+          "right": "메시지를",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "08 외래어 표기",
+      "text": "워크샵에 참석하였다.",
+      "results": [
+        {
+          "wrong": "워크샵에",
+          "right": "워크숍에",
+          "status": "fixed",
+          "engine": "워크샵에→워크숍에"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "08 외래어 표기",
+      "text": "텔레비젼을 켰다.",
+      "results": [
+        {
+          "wrong": "텔레비젼을",
+          "right": "텔레비전을",
+          "status": "fixed",
+          "engine": "텔레비젼을→텔레비전을"
+        }
+      ],
+      "falses": [
+        "켰다→겼다,꼈다,켜다,컸다,캤다"
+      ]
+    },
+    {
+      "cat": "08 외래어 표기",
+      "text": "비지니스 회의가 열렸다.",
+      "results": [
+        {
+          "wrong": "비지니스",
+          "right": "비즈니스",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "08 외래어 표기",
+      "text": "행사장에 플랭카드를 걸었다.",
+      "results": [
+        {
+          "wrong": "플랭카드를",
+          "right": "플래카드를",
+          "status": "fixed",
+          "engine": "플랭카드를→플래카드를"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "08 외래어 표기",
+      "text": "악세사리를 샀다.",
+      "results": [
+        {
+          "wrong": "악세사리를",
+          "right": "액세서리를",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "08 외래어 표기",
+      "text": "로보트가 움직였다.",
+      "results": [
+        {
+          "wrong": "로보트가",
+          "right": "로봇이",
+          "status": "found",
+          "engine": "로보트가→보트가"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "09 띄어쓰기-의존명사",
+      "text": "그 사람을 만난지 오래되었다.",
+      "results": [
+        {
+          "wrong": "만난지",
+          "right": "만난 지",
+          "status": "found",
+          "engine": "만난지→만나지,만날지,만한지,만났지,맛난지"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "09 띄어쓰기-의존명사",
+      "text": "보고서를 작성하는데 시간이 걸렸다.",
+      "results": [
+        {
+          "wrong": "작성하는데",
+          "right": "작성하는 데",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "09 띄어쓰기-의존명사",
+      "text": "나는 웃을뿐이었다.",
+      "results": [
+        {
+          "wrong": "웃을뿐이었다",
+          "right": "웃을 뿐이었다",
+          "status": "fixed",
+          "engine": "웃을뿐이었다→웃을 뿐이었다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "09 띄어쓰기-의존명사",
+      "text": "노력한만큼 결과가 나왔다.",
+      "results": [
+        {
+          "wrong": "노력한만큼",
+          "right": "노력한 만큼",
+          "status": "found",
+          "engine": "노력한만큼→노력함만큼"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "09 띄어쓰기-의존명사",
+      "text": "그럴리가 없다.",
+      "results": [
+        {
+          "wrong": "그럴리가",
+          "right": "그럴 리가",
+          "status": "fixed",
+          "engine": "그럴리가→그럴 리가"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "09 띄어쓰기-의존명사",
+      "text": "내가 할것이다.",
+      "results": [
+        {
+          "wrong": "할것이다",
+          "right": "할 것이다",
+          "status": "found",
+          "engine": "할것이다→탈것이다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "09 띄어쓰기-의존명사",
+      "text": "회의할때 휴대폰을 끈다.",
+      "results": [
+        {
+          "wrong": "회의할때",
+          "right": "회의할 때",
+          "status": "fixed",
+          "engine": "할때→할 때"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "10 띄어쓰기-보조 용언",
+      "text": "모든 직원이 참석해야한다.",
+      "results": [
+        {
+          "wrong": "참석해야한다",
+          "right": "참석해야 한다",
+          "status": "fixed",
+          "engine": "해야한다→해야 한다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "10 띄어쓰기-보조 용언",
+      "text": "그 일은 해볼만하다.",
+      "results": [
+        {
+          "wrong": "해볼만하다",
+          "right": "해 볼 만하다",
+          "status": "fixed",
+          "engine": "해볼만하다→해 볼 만하다,해 볼만하다,해볼 만하다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "10 띄어쓰기-보조 용언",
+      "text": "비가 올것같다.",
+      "results": [
+        {
+          "wrong": "올것같다",
+          "right": "올 것 같다",
+          "status": "fixed",
+          "engine": "올것같→올 것 같"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "10 띄어쓰기-보조 용언",
+      "text": "그는 집에 가고싶어했다.",
+      "results": [
+        {
+          "wrong": "가고싶어했다",
+          "right": "가고 싶어 했다",
+          "status": "found",
+          "engine": "가고싶어했다→가고 싶어했다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "11 띄어쓰기-조사",
+      "text": "서울 에서 열렸다.",
+      "results": [
+        {
+          "wrong": "서울 에서",
+          "right": "서울에서",
+          "status": "fixed",
+          "engine": "서울 에서→서울에서"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "11 띄어쓰기-조사",
+      "text": "너 마저 떠나는구나.",
+      "results": [
+        {
+          "wrong": "너 마저",
+          "right": "너마저",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "11 띄어쓰기-조사",
+      "text": "회의 까지 남은 시간",
+      "results": [
+        {
+          "wrong": "회의 까지",
+          "right": "회의까지",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "12 띄어쓰기-단위",
+      "text": "사과 한개를 샀다.",
+      "results": [
+        {
+          "wrong": "한개를",
+          "right": "한 개를",
+          "status": "found",
+          "engine": "한개를→한계를,한기를,한과를,안개를,한패를"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "12 띄어쓰기-단위",
+      "text": "열살 아이가 왔다.",
+      "results": [
+        {
+          "wrong": "열살",
+          "right": "열 살",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "12 띄어쓰기-단위",
+      "text": "차 한대가 지나갔다.",
+      "results": [
+        {
+          "wrong": "한대가",
+          "right": "한 대가",
+          "status": "found",
+          "engine": "한대가→한때가,한도가,현대가,안대가,간대가"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "13 띄어쓰기-붙여 쓸 말",
+      "text": "예산을 지원 하였다.",
+      "results": [
+        {
+          "wrong": "지원 하였다",
+          "right": "지원하였다",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "13 띄어쓰기-붙여 쓸 말",
+      "text": "그 동안 고생 많으셨습니다.",
+      "results": [
+        {
+          "wrong": "그 동안",
+          "right": "그동안",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "13 띄어쓰기-붙여 쓸 말",
+      "text": "매일 공부 한다.",
+      "results": [
+        {
+          "wrong": "공부 한다",
+          "right": "공부한다",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "13 띄어쓰기-붙여 쓸 말",
+      "text": "회의를 할 지 정하였다.",
+      "results": [
+        {
+          "wrong": "할 지",
+          "right": "할지",
+          "status": "fixed",
+          "engine": "할 지 정하→할지 정하"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "13 띄어쓰기-붙여 쓸 말",
+      "text": "가장 큰 이유는 다음 과 같다.",
+      "results": [
+        {
+          "wrong": "다음 과",
+          "right": "다음과",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "14 문맥 혼동어",
+      "text": "정답을 모두 맞추었다.",
+      "results": [
+        {
+          "wrong": "맞추었다",
+          "right": "맞히었다",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "14 문맥 혼동어",
+      "text": "편지를 우체국에서 붙였다.",
+      "results": [
+        {
+          "wrong": "붙였다",
+          "right": "부쳤다",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "14 문맥 혼동어",
+      "text": "고무줄을 늘렸다.",
+      "results": [
+        {
+          "wrong": "늘렸다",
+          "right": "늘였다",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "14 문맥 혼동어",
+      "text": "교사로써 책임을 다했다.",
+      "results": [
+        {
+          "wrong": "교사로써",
+          "right": "교사로서",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "14 문맥 혼동어",
+      "text": "대화로서 문제를 풀었다.",
+      "results": [
+        {
+          "wrong": "대화로서",
+          "right": "대화로써",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "14 문맥 혼동어",
+      "text": "부장님의 결제를 받았다.",
+      "results": [
+        {
+          "wrong": "결제를",
+          "right": "결재를",
+          "status": "fixed",
+          "engine": "결제를 받→결재를 받"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "14 문맥 혼동어",
+      "text": "물건값을 카드로 결재했다.",
+      "results": [
+        {
+          "wrong": "결재했다",
+          "right": "결제했다",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "14 문맥 혼동어",
+      "text": "이따가 가겠다고 했는데 집에 이따가 갈게.",
+      "results": [
+        {
+          "wrong": "이따가 갈게",
+          "right": "있다가 갈게",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "14 문맥 혼동어",
+      "text": "그 일에 대해 예기를 나누었다.",
+      "results": [
+        {
+          "wrong": "예기를",
+          "right": "얘기를",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "14 문맥 혼동어",
+      "text": "내 생각과 너 생각은 틀리다.",
+      "results": [
+        {
+          "wrong": "틀리다",
+          "right": "다르다",
+          "status": "miss"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "15 문장 부호",
+      "text": "회의는 3시에 열린다 .",
+      "results": [
+        {
+          "wrong": " .",
+          "right": ".",
+          "status": "fixed",
+          "engine": " .→."
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "15 문장 부호",
+      "text": "사과,배,감을 샀다.",
+      "results": [
+        {
+          "wrong": ",배",
+          "right": ", 배",
+          "status": "fixed",
+          "engine": ",→, "
+        },
+        {
+          "wrong": ",감을",
+          "right": ", 감을",
+          "status": "fixed",
+          "engine": ",→, "
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "15 문장 부호",
+      "text": "보존기간이  지났다.",
+      "results": [
+        {
+          "wrong": "  ",
+          "right": "",
+          "status": "found",
+          "engine": "  → "
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "16 자판 오타",
+      "text": "회의록을 작성하엿다.",
+      "results": [
+        {
+          "wrong": "작성하엿다",
+          "right": "작성하였다",
+          "status": "fixed",
+          "engine": "작성하엿다→작성하였다,작성하여다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "16 자판 오타",
+      "text": "결과를 확잉하였다.",
+      "results": [
+        {
+          "wrong": "확잉하였다",
+          "right": "확인하였다",
+          "status": "fixed",
+          "engine": "확잉하였다→확인하였다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "16 자판 오타",
+      "text": "계약서에 서멍했다.",
+      "results": [
+        {
+          "wrong": "서멍했다",
+          "right": "서명했다",
+          "status": "fixed",
+          "engine": "서멍했다→서명했다,서먹했다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "16 자판 오타",
+      "text": "신청서를 졉수하였다.",
+      "results": [
+        {
+          "wrong": "졉수하였다",
+          "right": "접수하였다",
+          "status": "fixed",
+          "engine": "졉수하였다→접수하였다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "16 자판 오타",
+      "text": "직원듷의 의견을 들었다.",
+      "results": [
+        {
+          "wrong": "직원듷의",
+          "right": "직원들의",
+          "status": "fixed",
+          "engine": "직원듷의→직원들의"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "16 자판 오타",
+      "text": "예산을 집핼했다.",
+      "results": [
+        {
+          "wrong": "집핼했다",
+          "right": "집행했다",
+          "status": "fixed",
+          "engine": "집핼했다→집행했다"
+        }
+      ],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "짜장면과 자장면은 둘 다 표준어이다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "먹거리와 먹을거리를 준비하였다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "동생을 간지럽혔다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "불이 꺼져 간다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "불이 꺼져간다.",
+      "results": [],
+      "falses": [
+        "꺼져간다→꺼려간다,처져간다,터져간다,퍼져간다"
+      ]
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "국민연금공단에 서류를 제출하였다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "한국예시공단 인사위원회가 열렸다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "3개월 이내에 신청하여야 한다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "2026년도 예산안을 심의하였다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "등굣길에 친구를 만났다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "장맛비가 그쳤다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "최댓값과 최솟값을 구하였다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "틈틈이 운동하고 꼼꼼히 기록한다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "정답을 맞히고 답안지를 맞추어 보았다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "편지를 부치고 우표를 붙였다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "교사로서 학생을 지도하고 대화로써 해결하였다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "부장님의 결재를 받고 카드로 결제하였다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "그는 서울시청에서 근무한다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "AI 기반 문서 관리 시스템을 도입하였다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "개인정보 보호 책임자는 연 1회 이상 점검한다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "워크숍에서 리더십 교육을 받았다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "메시지를 확인하고 콘텐츠를 수정하였다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "그 사람을 만난 지 오래되었다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "할 수 있는 만큼 하였다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "이 밖에 필요한 사항은 따로 정한다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "그동안 수고 많으셨습니다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "오늘따라 하늘이 맑다.",
+      "results": [],
+      "falses": [
+        "오늘따라→오늘 따라"
+      ]
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "새로 산 노트북이 빠르다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "그는 잘 생긴 편이다.",
+      "results": [],
+      "falses": []
+    },
+    {
+      "cat": "99 맞는 문장",
+      "text": "우리 회사는 매년 성장하고 있다.",
+      "results": [],
+      "falses": []
+    }
+  ]
+}

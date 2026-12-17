@@ -118,4 +118,4 @@ test/              테스트와 평가 문장(cases, holdout, blind)
 3. 입안기에서 사용자가 [무시]한 낱말을 모아 기관 사전 후보로 제안하기
 4. 동시 사용자가 많아지면 워커 스레드 여러 개로 나누어 처리하기
 
-라이선스는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 보세요.
+라이선스는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), 범주별 범위와 상용화 검토는 [docs/상용화-검토.md](docs/상용화-검토.md)를 보세요.
