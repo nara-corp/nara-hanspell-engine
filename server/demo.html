@@ -3,45 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>맞춤법 엔진 시험</title>
+<title>맞춤법 엔진</title>
 <style>
-  :root { --bg: #eef1f5; --paper: #fff; --text: #1a1f27; --muted: #566070; --line: #cfd5de; --brand: #1d3f73; --err: #e0161e; --ok: #11733e; }
+  :root { --bg: #eef1f5; --paper: #fff; --text: #1a1f27; --muted: #566070; --line: #d5dae2; --brand: #1d3f73; --accent: #1d5bb8; --err: #e0161e; --ok: #11733e; --warn: #9a5800; --soft: #e8eef8; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Malgun Gothic", "맑은 고딕", sans-serif; background: var(--bg); color: var(--text); font-size: 15px; }
-  header { background: var(--brand); color: #fff; padding: 12px 20px; display: flex; gap: 12px; align-items: center; }
-  header b { font-size: 17px; flex: 1; }
-  header span { font-size: 13px; opacity: .85; }
-  main { max-width: 1100px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 360px; gap: 16px; }
-  .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+  header { background: var(--brand); color: #fff; padding: 0 20px; display: flex; gap: 6px; align-items: stretch; flex-wrap: wrap; }
+  header b { font-size: 17px; padding: 13px 16px 13px 0; }
+  header .tab { background: none; border: 0; color: #cfdcf0; font: inherit; padding: 0 16px; cursor: pointer; border-bottom: 3px solid transparent; }
+  header .tab[aria-selected="true"] { color: #fff; border-bottom-color: #fff; font-weight: 700; }
+  header .st { margin-left: auto; font-size: 13px; opacity: .85; align-self: center; }
+  main { max-width: 1180px; margin: 20px auto 60px; padding: 0 16px; }
+  .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 360px; gap: 16px; }
   textarea { width: 100%; min-height: 240px; border: 1px solid var(--line); border-radius: 4px; padding: 10px; font: 16px/1.8 "Batang", "바탕", serif; resize: vertical; }
   .out { margin-top: 12px; font: 16px/1.9 "Batang", "바탕", serif; white-space: pre-wrap; word-break: keep-all; min-height: 60px; }
   .out mark { background: none; text-decoration: underline wavy var(--err); text-underline-offset: 5px; text-decoration-skip-ink: none; cursor: help; }
-  button { height: 38px; padding: 0 18px; border: 0; border-radius: 5px; background: var(--brand); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-  .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; color: var(--muted); font-size: 14px; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { border-bottom: 1px solid var(--line); padding: 8px 2px; font-size: 14px; }
-  li .w { color: var(--err); font-weight: 700; } li .s { color: var(--ok); font-weight: 700; }
-  li .m { color: var(--muted); font-size: 13px; }
-  h3 { margin: 0 0 8px; font-size: 15px; }
-  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  button.go { height: 38px; padding: 0 18px; border: 0; border-radius: 5px; background: var(--brand); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }
+  ul.res { list-style: none; margin: 0; padding: 0; }
+  ul.res li { border-bottom: 1px solid var(--line); padding: 8px 2px; font-size: 14px; }
+  .w { color: var(--err); font-weight: 700; } .s { color: var(--ok); font-weight: 700; } .m { color: var(--muted); font-size: 13px; }
+  h2 { font-size: 18px; margin: 0 0 4px; } h3 { margin: 22px 0 8px; font-size: 15px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 14px 0; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .card .k { font-size: 13px; color: var(--muted); }
+  .card .v { font-size: 26px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .card .d { font-size: 12.5px; margin-top: 2px; }
+  .up { color: var(--ok); } .down { color: var(--err); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  th, td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: right; white-space: nowrap; }
+  th { background: var(--soft); font-weight: 700; color: #33405a; }
+  th:first-child, td:first-child, td.l, th.l { text-align: left; white-space: normal; }
+  tr.sel td { background: #fff7d6; }
+  tbody tr.click { cursor: pointer; } tbody tr.click:hover td { background: var(--soft); }
+  .bar { display: inline-block; height: 9px; background: var(--accent); border-radius: 2px; vertical-align: middle; }
+  .bar.bg { background: #dde3ec; }
+  .note { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .chg { margin: 6px 0 0 18px; padding: 0; font-size: 14px; line-height: 1.7; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 10px; background: var(--soft); color: var(--accent); margin-left: 6px; }
+  .miss { font-size: 13px; line-height: 1.7; } .miss div { border-bottom: 1px dashed var(--line); padding: 3px 0; }
+  details summary { cursor: pointer; color: var(--accent); margin: 8px 0; }
+  svg text { font-family: "Malgun Gothic", sans-serif; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<header><b>맞춤법 엔진 시험 화면</b><span id="st">확인 중…</span></header>
+<header>
+  <b>맞춤법 엔진</b>
+  <button class="tab" data-tab="try" aria-selected="true">시험하기</button>
+  <button class="tab" data-tab="report" aria-selected="false">테스트·성능 리포트</button>
+  <span class="st" id="st">확인 중…</span>
+</header>
 <main>
-  <section class="paper">
-    <textarea id="t">오늘 회의는 몇일에 열리나요? 담당자의 역활을 분명히 정해야한다.
+  <section id="try" class="grid2">
+    <div class="paper">
+      <textarea id="t">오늘 회의는 몇일에 열리나요? 담당자의 역활을 분명히 정해야한다.
 신청서를 제출하면 됩니다. 그러면 처리가 되요. 아버지가방에들어가신다.
 보고서를 작셩하엿다. 합격율이 높아졌다. 그 일은 내가 할수있다.</textarea>
-    <div class="row"><button id="go">검사하기 (Ctrl+Enter)</button><span id="took"></span></div>
-    <div class="out" id="out"></div>
+      <div class="row"><button class="go" id="go">검사하기 (Ctrl+Enter)</button><span id="took"></span></div>
+      <div class="out" id="out"></div>
+    </div>
+    <aside class="paper"><h3 style="margin-top:0">검사 결과</h3><ul class="res" id="list"></ul></aside>
   </section>
-  <aside class="paper"><h3>검사 결과</h3><ul id="list"></ul></aside>
+  <section id="report" hidden>
+    <div class="paper">
+      <h2>테스트·성능 리포트</h2>
+      <div class="note">작업할 때마다 <code>npm run report -- "작업 제목" "바뀐 점…"</code>으로 자동 측정한 기록입니다.
+        <b>봉인 평가</b>는 개선 작업을 시작하기 전에 써 둔 문장 묶음으로, 문장별 결과를 보고 엔진을 고치지 않으므로 실제 성능에 가장 가깝습니다.
+        정밀도는 "엔진이 지적한 것 중 맞게 지적한 비율", 오탐 문장은 "틀린 곳이 없는 문장에 빨간 줄이 간 수"입니다.</div>
+      <div class="cards" id="cards"></div>
+      <h3>변화 추이(봉인 평가)</h3>
+      <div id="chart"></div>
+      <h3>작업별 기록 <span class="m">행을 누르면 자세히 볼 수 있습니다</span></h3>
+      <div style="overflow-x:auto"><table id="hist"></table></div>
+    </div>
+    <div class="paper" id="detail" style="margin-top:16px"></div>
+  </section>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pct = (v, d = 1) => (v == null ? '-' : `${(v * 100).toFixed(d)}%`);
+const when = (iso) => new Date(iso).toLocaleString('ko-KR', { year: '2-digit', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+  $('try').hidden = b.dataset.tab !== 'try';
+  $('report').hidden = b.dataset.tab !== 'report';
+  if (b.dataset.tab === 'report') loadReports();
+  history.replaceState(null, '', b.dataset.tab === 'report' ? '#report' : '#');
+}));
+
 fetch('health').then((r) => r.json()).then((j) => { $('st').textContent = j.ok ? `엔진 ${j.version} 준비됨 · 사용자 사전 ${j.userWords}개` : (j.error || '엔진 준비 중'); }).catch(() => { $('st').textContent = '서버에 연결할 수 없습니다'; });
+
 async function run() {
   const text = $('t').value;
   const r = await fetch('check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
@@ -58,6 +113,81 @@ async function run() {
 }
 $('go').onclick = run;
 $('t').addEventListener('keydown', (e) => { if (e.ctrlKey && e.key === 'Enter') run(); });
+
+let index = [];
+async function loadReports() {
+  index = await (await fetch('reports')).json();
+  if (!index.length) { $('cards').innerHTML = '<div class="note">아직 리포트가 없습니다.</div>'; return; }
+  const last = index[index.length - 1], prev = index[index.length - 2];
+  const delta = (a, b, inv) => { if (a == null || b == null) return ''; const d = (a - b) * 100; if (Math.abs(d) < 0.05) return '<span class="m">변화 없음</span>'; const good = inv ? d < 0 : d > 0; return `<span class="${good ? 'up' : 'down'}">${d > 0 ? '+' : ''}${d.toFixed(1)}%p</span>`; };
+  const s = last.sealed || {}, p = prev?.sealed || {};
+  $('cards').innerHTML = [
+    ['오류를 잡은 비율', pct(s.recall), delta(s.recall, p.recall)],
+    ['첫 번째 제안이 정답', pct(s.firstCorrect), delta(s.firstCorrect, p.firstCorrect)],
+    ['맞게 지적한 비율(정밀도)', pct(s.precision), delta(s.precision, p.precision)],
+    ['맞는 문장에 빨간 줄', `${s.cleanWithFalse ?? '-'} / ${s.cleanSentences ?? '-'}`, prev ? (s.cleanWithFalse === p.cleanWithFalse ? '<span class="m">변화 없음</span>' : `<span class="${s.cleanWithFalse < p.cleanWithFalse ? 'up' : 'down'}">${s.cleanWithFalse - p.cleanWithFalse > 0 ? '+' : ''}${s.cleanWithFalse - p.cleanWithFalse}문장</span>`) : ''],
+    ['법령 원문 오탐(1만 자당)', last.law ? last.law.per10k.toFixed(2) : '-', prev?.law && last.law ? (last.law.per10k === prev.law.per10k ? '<span class="m">변화 없음</span>' : `<span class="${last.law.per10k < prev.law.per10k ? 'up' : 'down'}">${(last.law.per10k - prev.law.per10k).toFixed(2)}</span>`) : '<span class="m">검증용 법령 3개</span>'],
+    ['처리 속도(첫 검사)', `${(last.speed.charsPerSecCold / 1000).toFixed(1)}k자/초`, `<span class="m">문장 p95 ${last.speed.sentenceP95Ms}ms</span>`],
+    ['테스트', `${last.tests.passed}/${last.tests.passed + last.tests.failed}`, last.tests.failed ? '<span class="down">실패 있음</span>' : '<span class="up">모두 통과</span>'],
+  ].map(([k, v, d]) => `<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
+  drawChart();
+  $('hist').innerHTML = `<thead><tr><th class="l">작업</th><th>날짜</th><th>버전</th><th>테스트</th><th>봉인 잡음</th><th>첫 제안</th><th>정밀도</th><th>오탐 문장</th><th>범위(94)</th><th>법령 오탐/1만자</th><th>속도(자/초)</th><th>준비</th><th>메모리</th></tr></thead><tbody>${
+    index.map((r, i) => `<tr class="click" data-i="${i}"><td class="l">${esc(r.title)}</td><td>${when(r.createdAt)}</td><td>${esc(r.version)}</td><td>${r.tests.passed}/${r.tests.passed + r.tests.failed}</td><td>${pct(r.sealed?.recall)}</td><td>${pct(r.sealed?.firstCorrect)}</td><td>${pct(r.sealed?.precision)}</td><td>${r.sealed?.cleanWithFalse}/${r.sealed?.cleanSentences}</td><td>${pct(r.coverage?.recall)}</td><td>${r.law ? r.law.per10k.toFixed(2) : '-'}</td><td>${r.speed.charsPerSecCold.toLocaleString()}</td><td>${(r.speed.loadMs / 1000).toFixed(1)}초</td><td>${r.speed.rssMB}MB</td></tr>`).reverse().join('')}</tbody>`;
+  $('hist').querySelectorAll('tr.click').forEach((tr) => tr.addEventListener('click', () => showDetail(+tr.dataset.i)));
+  showDetail(index.length - 1);
+}
+
+function drawChart() {
+  const W = 1100, H = 220, L = 44, R = 150, T = 14, B = 30;
+  const n = index.length;
+  const x = (i) => L + (n === 1 ? (W - L - R) / 2 : (i * (W - L - R)) / (n - 1));
+  const y = (v) => T + (1 - v) * (H - T - B);
+  const series = [['오류를 잡은 비율', 'recall', '#1d5bb8'], ['첫 번째 제안이 정답', 'firstCorrect', '#11733e'], ['정밀도', 'precision', '#9a5800']];
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="봉인 평가 추이">`;
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e7ee"/><text x="${L - 6}" y="${y(v) + 4}" font-size="11" text-anchor="end" fill="#566070">${v * 100}%</text>`;
+  index.forEach((r, i) => { svg += `<text x="${x(i)}" y="${H - 10}" font-size="11" text-anchor="middle" fill="#566070">${i + 1}</text>`; });
+  series.forEach(([name, key, color], si) => {
+    const pts = index.map((r, i) => [x(i), y(r.sealed?.[key] ?? 0)]);
+    svg += `<polyline fill="none" stroke="${color}" stroke-width="2.5" points="${pts.map((p) => p.join(',')).join(' ')}"/>`;
+    pts.forEach(([px, py], i) => { svg += `<circle cx="${px}" cy="${py}" r="3.5" fill="${color}"><title>${esc(index[i].title)}: ${name} ${pct(index[i].sealed?.[key])}</title></circle>`; });
+    const lp = pts[pts.length - 1];
+    svg += `<text x="${W - R + 10}" y="${lp[1] + 4 + (si - 1) * 2}" font-size="12" fill="${color}">${name} ${pct(index[n - 1].sealed?.[key], 0)}</text>`;
+  });
+  $('chart').innerHTML = `${svg}</svg><div class="note">가로축: 작업 순서(아래 표의 번호 순)</div>`;
+}
+
+async function showDetail(i) {
+  $('hist').querySelectorAll('tr.click').forEach((tr) => tr.classList.toggle('sel', +tr.dataset.i === i));
+  const r = await (await fetch(`reports/${index[i].id}`)).json();
+  const setRows = Object.entries(r.sets).map(([k, s]) => `<tr><td class="l">${esc(s.name)}${s.primary ? '<span class="tag">기준</span>' : ''}</td><td>${s.total.sentences}</td><td>${s.total.expected}</td><td>${pct(s.total.recall)}</td><td>${pct(s.total.firstCorrect)}</td><td>${pct(s.total.precision)}</td><td>${s.total.cleanWithFalse}/${s.total.cleanSentences}</td><td>${s.total.falseReports}</td><td>${s.ms}ms</td></tr>`).join('');
+  const catTable = (s) => `<table><thead><tr><th class="l">범주</th><th>오류</th><th class="l" style="width:40%">잡은 비율</th><th>잡음</th><th>첫 제안 정답</th><th>잘못 지적</th></tr></thead><tbody>${
+    Object.entries(s.byCat).sort().map(([c, v]) => `<tr><td class="l">${esc(c)}</td><td>${v.expected}</td><td class="l"><span class="bar" style="width:${Math.round((v.recall ?? 0) * 200)}px"></span><span class="bar bg" style="width:${200 - Math.round((v.recall ?? 0) * 200)}px"></span></td><td>${pct(v.recall, 0)}</td><td>${pct(v.firstCorrect, 0)}</td><td>${v.falseReports}</td></tr>`).join('')}</tbody></table>`;
+  const misses = (s) => (s.items || []).map((it) => `<div>${esc(it.text)} ${it.results.filter((x) => x.status !== 'fixed').map((x) => `<span class="${x.status === 'miss' ? 'w' : 'm'}">[${x.status === 'miss' ? '놓침' : x.status === 'fixedAlt' ? '다른 제안에 정답' : '고침 다름'}: ${esc(x.wrong)}→${esc(x.right)}${x.engine ? ` / 엔진 ${esc(x.engine)}` : ''}]</span>`).join(' ')} ${it.falses.map((f) => `<span class="w">[잘못 지적: ${esc(f)}]</span>`).join(' ')}</div>`).join('');
+  const sp = r.speed;
+  $('detail').innerHTML = `
+    <h2>${esc(r.title)}</h2>
+    <div class="note">${when(r.createdAt)} · 엔진 ${esc(r.version)} · 커밋 ${esc(r.commit || '-')}${r.dirty ? ' (커밋 전 변경 포함)' : ''} · ${esc(r.env.cpu)} ${r.env.cores}코어 · Node ${esc(r.env.node)}</div>
+    ${r.changes?.length ? `<h3>바뀐 점</h3><ul class="chg">${r.changes.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+    <h3>테스트</h3><div>${r.tests.passed}개 통과, ${r.tests.failed}개 실패 ${r.tests.failures.map((f) => `<div class="w">${esc(f)}</div>`).join('')}</div>
+    <h3>정확도</h3>
+    <div style="overflow-x:auto"><table><thead><tr><th class="l">평가 묶음</th><th>문장</th><th>오류</th><th>잡음</th><th>첫 제안 정답</th><th>정밀도</th><th>오탐 문장</th><th>잘못 지적</th><th>검사 시간</th></tr></thead><tbody>${setRows}</tbody></table></div>
+    ${r.law ? `<h3>법령 원문 오탐(검증용 법령 3개)</h3><div>${r.law.chars.toLocaleString()}자에서 ${r.law.flags}건 지적 — 1만 자당 <b>${r.law.per10k}</b>건 · ${r.law.charsPerSec.toLocaleString()}자/초<div class="note">법령은 교정을 거친 글이므로 지적은 대부분 오탐입니다(옛 법령의 실제 띄어쓰기 오류가 일부 섞여 있음).</div></div>` : ''}
+    <h3>범주별 — 봉인 평가</h3><div style="overflow-x:auto">${catTable(r.sets.sealed)}</div>
+    <h3>범주별 — 범위 평가(상용 엔진 비교용)</h3><div style="overflow-x:auto">${catTable(r.sets.coverage)}</div>
+    <h3>속도·자원</h3>
+    <table><tbody>
+      <tr><td class="l">엔진 준비 시간</td><td>${(sp.loadMs / 1000).toFixed(1)}초</td></tr>
+      <tr><td class="l">${sp.docChars.toLocaleString()}자 문서 첫 검사</td><td>${sp.coldMs.toLocaleString()}ms (${sp.charsPerSecCold.toLocaleString()}자/초)</td></tr>
+      <tr><td class="l">같은 문서 다시 검사(기억 사용)</td><td>${sp.warmMs}ms</td></tr>
+      <tr><td class="l">한 줄 고친 뒤 다시 검사</td><td>${sp.oneLineEditMs}ms</td></tr>
+      <tr><td class="l">문장 하나 검사 시간(중앙값 / 95% / 최대)</td><td>${sp.sentenceP50Ms} / ${sp.sentenceP95Ms} / ${sp.sentenceMaxMs}ms</td></tr>
+      <tr><td class="l">메모리(프로세스 전체 / 엔진 적재분)</td><td>${sp.rssMB}MB / ${sp.engineMemMB}MB</td></tr>
+    </tbody></table>
+    <details><summary>놓치거나 잘못 지적한 문장 보기(봉인 평가는 제외)</summary>
+      ${['coverage', 'blind', 'holdout', 'cases'].filter((k) => r.sets[k]).map((k) => `<h3>${esc(r.sets[k].name)}</h3><div class="miss">${misses(r.sets[k]) || '없음'}</div>`).join('')}
+    </details>`;
+}
+if (location.hash === '#report') document.querySelector('[data-tab="report"]').click();
 </script>
 </body>
 </html>

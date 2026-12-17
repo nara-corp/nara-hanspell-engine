@@ -53,6 +53,17 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/health') {
       return json(res, engine ? 200 : 503, { ok: !!engine, version: VERSION, error: loadError?.message, uptimeSec: Math.round((Date.now() - started) / 1000), served, ...(engine ? engine.info() : {}) });
     }
+    if (req.method === 'GET' && url.pathname === '/reports') {
+      const f = path.join(here, '..', 'reports', 'index.json');
+      return json(res, 200, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : []);
+    }
+    if (req.method === 'GET' && /^\/reports\/[0-9-]+$/.test(url.pathname)) {
+      const f = path.join(here, '..', 'reports', `${url.pathname.split('/')[2]}.json`);
+      if (!fs.existsSync(f)) return json(res, 404, { error: '리포트가 없습니다.' });
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      fs.createReadStream(f).pipe(res);
+      return;
+    }
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       fs.createReadStream(path.join(here, 'demo.html')).pipe(res);

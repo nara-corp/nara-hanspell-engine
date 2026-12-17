@@ -7,7 +7,8 @@ import { createEngine } from '../src/index.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const verbose = process.argv.includes('--verbose');
-const jsonOut = process.argv[process.argv.indexOf('--json') + 1];
+const ji = process.argv.indexOf('--json');
+const jsonOut = ji > 1 ? process.argv[ji + 1] : null;
 const rows = fs.readFileSync(path.join(here, 'coverage.tsv'), 'utf8').split(/\r?\n/)
   .filter((l) => l && !l.startsWith('#')).map((l) => { const [cat, text, exp = ''] = l.split('\t'); return { cat, text, exp }; });
 const engine = await createEngine();
@@ -55,4 +56,4 @@ for (const [cat, c] of [...cats].sort()) {
   for (const k of Object.keys(T)) T[k] += c[k];
 }
 console.log(`${'합계'.padEnd(24)} ${String(T.n).padStart(4)}  ${pct(T.found, T.n).padStart(4)}  ${pct(T.fixed, T.n).padStart(6)}   ${T.falses}`);
-if (jsonOut && jsonOut !== '--json') fs.writeFileSync(jsonOut, JSON.stringify({ measuredAt: new Date().toISOString(), categories: Object.fromEntries(cats), detail }, null, 2));
+if (jsonOut && jsonOut.endsWith('.json')) fs.writeFileSync(jsonOut, JSON.stringify({ measuredAt: new Date().toISOString(), categories: Object.fromEntries(cats), detail }, null, 2));

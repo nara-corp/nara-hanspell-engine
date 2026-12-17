@@ -1,0 +1,1605 @@
+{
+  "id": "20261217-060928",
+  "title": "기준선 v0.1.0 (개선 시작 전)",
+  "changes": [
+    "Kiwi+Hunspell+규칙 4단계 엔진 초판",
+    "봉인 평가 묶음·리포트 도구 추가"
+  ],
+  "version": "0.1.0",
+  "createdAt": "2026-12-17T06:09:28.215Z",
+  "commit": "d0ff0be",
+  "dirty": true,
+  "env": {
+    "node": "v22.18.0",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400",
+    "cores": 12,
+    "os": "Windows_NT 10.0.26300"
+  },
+  "tests": {
+    "passed": 11,
+    "failed": 0,
+    "failures": []
+  },
+  "sets": {
+    "sealed": {
+      "name": "봉인 평가(개선 전에 작성·문장별로 보지 않음)",
+      "primary": true,
+      "total": {
+        "expected": 66,
+        "found": 46,
+        "fixedFirst": 30,
+        "fixedAny": 36,
+        "reported": 53,
+        "correctReports": 46,
+        "falseReports": 7,
+        "sentences": 137,
+        "cleanSentences": 72,
+        "cleanWithFalse": 6,
+        "recall": 0.696969696969697,
+        "firstCorrect": 0.45454545454545453,
+        "precision": 0.8679245283018868
+      },
+      "byCat": {
+        "01 소리대로 적기": {
+          "expected": 4,
+          "found": 3,
+          "fixedFirst": 3,
+          "fixedAny": 3,
+          "reported": 3,
+          "correctReports": 3,
+          "falseReports": 0,
+          "sentences": 5,
+          "cleanSentences": 1,
+          "cleanWithFalse": 0,
+          "recall": 0.75,
+          "firstCorrect": 0.75,
+          "precision": 1
+        },
+        "전체": {
+          "expected": 0,
+          "found": 0,
+          "fixedFirst": 0,
+          "fixedAny": 0,
+          "reported": 6,
+          "correctReports": 0,
+          "falseReports": 6,
+          "sentences": 70,
+          "cleanSentences": 70,
+          "cleanWithFalse": 6,
+          "recall": null,
+          "firstCorrect": null,
+          "precision": 0
+        },
+        "02 모음·두음 법칙": {
+          "expected": 4,
+          "found": 4,
+          "fixedFirst": 4,
+          "fixedAny": 4,
+          "reported": 4,
+          "correctReports": 4,
+          "falseReports": 0,
+          "sentences": 4,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 1,
+          "firstCorrect": 1,
+          "precision": 1
+        },
+        "03 어간·어미": {
+          "expected": 4,
+          "found": 3,
+          "fixedFirst": 3,
+          "fixedAny": 3,
+          "reported": 4,
+          "correctReports": 3,
+          "falseReports": 1,
+          "sentences": 4,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0.75,
+          "firstCorrect": 0.75,
+          "precision": 0.75
+        },
+        "04 -이/-히": {
+          "expected": 3,
+          "found": 3,
+          "fixedFirst": 2,
+          "fixedAny": 2,
+          "reported": 3,
+          "correctReports": 3,
+          "falseReports": 0,
+          "sentences": 3,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 1,
+          "firstCorrect": 0.6666666666666666,
+          "precision": 1
+        },
+        "05 사이시옷": {
+          "expected": 4,
+          "found": 0,
+          "fixedFirst": 0,
+          "fixedAny": 0,
+          "reported": 0,
+          "correctReports": 0,
+          "falseReports": 0,
+          "sentences": 4,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0,
+          "firstCorrect": 0,
+          "precision": 1
+        },
+        "06 준말": {
+          "expected": 3,
+          "found": 3,
+          "fixedFirst": 2,
+          "fixedAny": 2,
+          "reported": 3,
+          "correctReports": 3,
+          "falseReports": 0,
+          "sentences": 3,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 1,
+          "firstCorrect": 0.6666666666666666,
+          "precision": 1
+        },
+        "07 표준어": {
+          "expected": 3,
+          "found": 3,
+          "fixedFirst": 2,
+          "fixedAny": 3,
+          "reported": 3,
+          "correctReports": 3,
+          "falseReports": 0,
+          "sentences": 3,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 1,
+          "firstCorrect": 0.6666666666666666,
+          "precision": 1
+        },
+        "08 외래어 표기": {
+          "expected": 6,
+          "found": 6,
+          "fixedFirst": 3,
+          "fixedAny": 6,
+          "reported": 6,
+          "correctReports": 6,
+          "falseReports": 0,
+          "sentences": 6,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 1,
+          "firstCorrect": 0.5,
+          "precision": 1
+        },
+        "09 띄어쓰기-의존명사": {
+          "expected": 5,
+          "found": 5,
+          "fixedFirst": 2,
+          "fixedAny": 2,
+          "reported": 5,
+          "correctReports": 5,
+          "falseReports": 0,
+          "sentences": 5,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 1,
+          "firstCorrect": 0.4,
+          "precision": 1
+        },
+        "10 띄어쓰기-보조 용언": {
+          "expected": 3,
+          "found": 3,
+          "fixedFirst": 2,
+          "fixedAny": 2,
+          "reported": 3,
+          "correctReports": 3,
+          "falseReports": 0,
+          "sentences": 3,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 1,
+          "firstCorrect": 0.6666666666666666,
+          "precision": 1
+        },
+        "11 띄어쓰기-조사": {
+          "expected": 3,
+          "found": 3,
+          "fixedFirst": 2,
+          "fixedAny": 2,
+          "reported": 3,
+          "correctReports": 3,
+          "falseReports": 0,
+          "sentences": 3,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 1,
+          "firstCorrect": 0.6666666666666666,
+          "precision": 1
+        },
+        "12 띄어쓰기-단위": {
+          "expected": 2,
+          "found": 2,
+          "fixedFirst": 0,
+          "fixedAny": 0,
+          "reported": 2,
+          "correctReports": 2,
+          "falseReports": 0,
+          "sentences": 2,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 1,
+          "firstCorrect": 0,
+          "precision": 1
+        },
+        "13 띄어쓰기-붙여 쓸 말": {
+          "expected": 5,
+          "found": 1,
+          "fixedFirst": 1,
+          "fixedAny": 1,
+          "reported": 1,
+          "correctReports": 1,
+          "falseReports": 0,
+          "sentences": 5,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0.2,
+          "firstCorrect": 0.2,
+          "precision": 1
+        },
+        "14 문맥 혼동어": {
+          "expected": 8,
+          "found": 0,
+          "fixedFirst": 0,
+          "fixedAny": 0,
+          "reported": 0,
+          "correctReports": 0,
+          "falseReports": 0,
+          "sentences": 9,
+          "cleanSentences": 1,
+          "cleanWithFalse": 0,
+          "recall": 0,
+          "firstCorrect": 0,
+          "precision": 1
+        },
+        "15 문장 부호": {
+          "expected": 3,
+          "found": 1,
+          "fixedFirst": 1,
+          "fixedAny": 1,
+          "reported": 1,
+          "correctReports": 1,
+          "falseReports": 0,
+          "sentences": 2,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0.3333333333333333,
+          "firstCorrect": 0.3333333333333333,
+          "precision": 1
+        },
+        "16 자판 오타": {
+          "expected": 6,
+          "found": 6,
+          "fixedFirst": 3,
+          "fixedAny": 5,
+          "reported": 6,
+          "correctReports": 6,
+          "falseReports": 0,
+          "sentences": 6,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 1,
+          "firstCorrect": 0.5,
+          "precision": 1
+        }
+      },
+      "ms": 4962
+    },
+    "coverage": {
+      "name": "범주별 범위(상용 엔진 비교용)",
+      "primary": false,
+      "total": {
+        "expected": 94,
+        "found": 63,
+        "fixedFirst": 44,
+        "fixedAny": 49,
+        "reported": 64,
+        "correctReports": 63,
+        "falseReports": 1,
+        "sentences": 123,
+        "cleanSentences": 30,
+        "cleanWithFalse": 0,
+        "recall": 0.6702127659574468,
+        "firstCorrect": 0.46808510638297873,
+        "precision": 0.984375
+      },
+      "byCat": {
+        "01 소리대로 적기": {
+          "expected": 7,
+          "found": 6,
+          "fixedFirst": 5,
+          "fixedAny": 5,
+          "reported": 6,
+          "correctReports": 6,
+          "falseReports": 0,
+          "sentences": 7,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0.8571428571428571,
+          "firstCorrect": 0.7142857142857143,
+          "precision": 1
+        },
+        "02 모음·두음 법칙": {
+          "expected": 6,
+          "found": 5,
+          "fixedFirst": 3,
+          "fixedAny": 5,
+          "reported": 5,
+          "correctReports": 5,
+          "falseReports": 0,
+          "sentences": 6,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0.8333333333333334,
+          "firstCorrect": 0.5,
+          "precision": 1
+        },
+        "03 어간·어미": {
+          "expected": 7,
+          "found": 5,
+          "fixedFirst": 2,
+          "fixedAny": 2,
+          "reported": 5,
+          "correctReports": 5,
+          "falseReports": 0,
+          "sentences": 7,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0.7142857142857143,
+          "firstCorrect": 0.2857142857142857,
+          "precision": 1
+        },
+        "04 -이/-히": {
+          "expected": 6,
+          "found": 5,
+          "fixedFirst": 3,
+          "fixedAny": 5,
+          "reported": 5,
+          "correctReports": 5,
+          "falseReports": 0,
+          "sentences": 6,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0.8333333333333334,
+          "firstCorrect": 0.5,
+          "precision": 1
+        },
+        "05 사이시옷": {
+          "expected": 7,
+          "found": 2,
+          "fixedFirst": 1,
+          "fixedAny": 1,
+          "reported": 2,
+          "correctReports": 2,
+          "falseReports": 0,
+          "sentences": 7,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0.2857142857142857,
+          "firstCorrect": 0.14285714285714285,
+          "precision": 1
+        },
+        "06 준말": {
+          "expected": 5,
+          "found": 5,
+          "fixedFirst": 4,
+          "fixedAny": 4,
+          "reported": 5,
+          "correctReports": 5,
+          "falseReports": 0,
+          "sentences": 5,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 1,
+          "firstCorrect": 0.8,
+          "precision": 1
+        },
+        "07 표준어": {
+          "expected": 7,
+          "found": 6,
+          "fixedFirst": 5,
+          "fixedAny": 6,
+          "reported": 6,
+          "correctReports": 6,
+          "falseReports": 0,
+          "sentences": 7,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0.8571428571428571,
+          "firstCorrect": 0.7142857142857143,
+          "precision": 1
+        },
+        "08 외래어 표기": {
+          "expected": 7,
+          "found": 4,
+          "fixedFirst": 3,
+          "fixedAny": 3,
+          "reported": 5,
+          "correctReports": 4,
+          "falseReports": 1,
+          "sentences": 7,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0.5714285714285714,
+          "firstCorrect": 0.42857142857142855,
+          "precision": 0.8
+        },
+        "09 띄어쓰기-의존명사": {
+          "expected": 7,
+          "found": 6,
+          "fixedFirst": 3,
+          "fixedAny": 3,
+          "reported": 6,
+          "correctReports": 6,
+          "falseReports": 0,
+          "sentences": 7,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0.8571428571428571,
+          "firstCorrect": 0.42857142857142855,
+          "precision": 1
+        },
+        "10 띄어쓰기-보조 용언": {
+          "expected": 4,
+          "found": 4,
+          "fixedFirst": 3,
+          "fixedAny": 3,
+          "reported": 4,
+          "correctReports": 4,
+          "falseReports": 0,
+          "sentences": 4,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 1,
+          "firstCorrect": 0.75,
+          "precision": 1
+        },
+        "11 띄어쓰기-조사": {
+          "expected": 3,
+          "found": 1,
+          "fixedFirst": 1,
+          "fixedAny": 1,
+          "reported": 1,
+          "correctReports": 1,
+          "falseReports": 0,
+          "sentences": 3,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0.3333333333333333,
+          "firstCorrect": 0.3333333333333333,
+          "precision": 1
+        },
+        "12 띄어쓰기-단위": {
+          "expected": 3,
+          "found": 2,
+          "fixedFirst": 0,
+          "fixedAny": 0,
+          "reported": 2,
+          "correctReports": 2,
+          "falseReports": 0,
+          "sentences": 3,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0.6666666666666666,
+          "firstCorrect": 0,
+          "precision": 1
+        },
+        "13 띄어쓰기-붙여 쓸 말": {
+          "expected": 5,
+          "found": 1,
+          "fixedFirst": 1,
+          "fixedAny": 1,
+          "reported": 1,
+          "correctReports": 1,
+          "falseReports": 0,
+          "sentences": 5,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0.2,
+          "firstCorrect": 0.2,
+          "precision": 1
+        },
+        "14 문맥 혼동어": {
+          "expected": 10,
+          "found": 1,
+          "fixedFirst": 1,
+          "fixedAny": 1,
+          "reported": 1,
+          "correctReports": 1,
+          "falseReports": 0,
+          "sentences": 10,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 0.1,
+          "firstCorrect": 0.1,
+          "precision": 1
+        },
+        "15 문장 부호": {
+          "expected": 4,
+          "found": 4,
+          "fixedFirst": 3,
+          "fixedAny": 3,
+          "reported": 4,
+          "correctReports": 4,
+          "falseReports": 0,
+          "sentences": 3,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 1,
+          "firstCorrect": 0.75,
+          "precision": 1
+        },
+        "16 자판 오타": {
+          "expected": 6,
+          "found": 6,
+          "fixedFirst": 6,
+          "fixedAny": 6,
+          "reported": 6,
+          "correctReports": 6,
+          "falseReports": 0,
+          "sentences": 6,
+          "cleanSentences": 0,
+          "cleanWithFalse": 0,
+          "recall": 1,
+          "firstCorrect": 1,
+          "precision": 1
+        },
+        "전체": {
+          "expected": 0,
+          "found": 0,
+          "fixedFirst": 0,
+          "fixedAny": 0,
+          "reported": 0,
+          "correctReports": 0,
+          "falseReports": 0,
+          "sentences": 30,
+          "cleanSentences": 30,
+          "cleanWithFalse": 0,
+          "recall": null,
+          "firstCorrect": null,
+          "precision": 1
+        }
+      },
+      "ms": 8877,
+      "items": [
+        {
+          "cat": "01 소리대로 적기",
+          "text": "새해 첫날 해도지를 보러 갔다.",
+          "results": [
+            {
+              "wrong": "해도지를",
+              "right": "해돋이를",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "01 소리대로 적기",
+          "text": "옷차림이 산듯하다.",
+          "results": [
+            {
+              "wrong": "산듯하다",
+              "right": "산뜻하다",
+              "status": "found",
+              "engine": "산듯하다→산 듯하다"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "02 모음·두음 법칙",
+          "text": "남여 직원 모두 참석하였다.",
+          "results": [
+            {
+              "wrong": "남여",
+              "right": "남녀",
+              "status": "fixedAlt",
+              "engine": "남여→나며,남녀,남아,남이,남에"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "02 모음·두음 법칙",
+          "text": "그는 히망을 잃지 않았다.",
+          "results": [
+            {
+              "wrong": "히망을",
+              "right": "희망을",
+              "status": "fixedAlt",
+              "engine": "히망을→허망을,희망을,지망을,피망을"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "02 모음·두음 법칙",
+          "text": "내년 년도별 계획을 세웠다.",
+          "results": [
+            {
+              "wrong": "년도별",
+              "right": "연도별",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "03 어간·어미",
+          "text": "하늘을 날으는 새를 보았다.",
+          "results": [
+            {
+              "wrong": "날으는",
+              "right": "나는",
+              "status": "found",
+              "engine": "날으는→나르는,날에는"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "03 어간·어미",
+          "text": "녹슬은 자물쇠를 바꾸었다.",
+          "results": [
+            {
+              "wrong": "녹슬은",
+              "right": "녹슨",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "03 어간·어미",
+          "text": "담당자가 또 바꼈다.",
+          "results": [
+            {
+              "wrong": "바꼈다",
+              "right": "바뀌었다",
+              "status": "found",
+              "engine": "바꼈다→베꼈다,바꿨다,바였다,아꼈다,바셨다"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "03 어간·어미",
+          "text": "생각컨대 이 방법이 옳다.",
+          "results": [
+            {
+              "wrong": "생각컨대",
+              "right": "생각건대",
+              "status": "found",
+              "engine": "생각컨대→생각하건대"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "03 어간·어미",
+          "text": "벽을 부셔 버렸다.",
+          "results": [
+            {
+              "wrong": "부셔",
+              "right": "부숴",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "04 -이/-히",
+          "text": "서류를 깊숙히 넣어 두었다.",
+          "results": [
+            {
+              "wrong": "깊숙히",
+              "right": "깊숙이",
+              "status": "fixedAlt",
+              "engine": "깊숙히→깊숙해,깊숙이,깊숙기,깊숙지"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "04 -이/-히",
+          "text": "그는 각별이 신경을 썼다.",
+          "results": [
+            {
+              "wrong": "각별이",
+              "right": "각별히",
+              "status": "fixedAlt",
+              "engine": "각별이→작별이,각별히,각별치,각별키"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "04 -이/-히",
+          "text": "고객을 극진이 대접했다.",
+          "results": [
+            {
+              "wrong": "극진이",
+              "right": "극진히",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "05 사이시옷",
+          "text": "아이들이 등교길에 나섰다.",
+          "results": [
+            {
+              "wrong": "등교길에",
+              "right": "등굣길에",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "05 사이시옷",
+          "text": "장마비가 계속 내렸다.",
+          "results": [
+            {
+              "wrong": "장마비가",
+              "right": "장맛비가",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "05 사이시옷",
+          "text": "아침에 북어국을 먹었다.",
+          "results": [
+            {
+              "wrong": "북어국을",
+              "right": "북엇국을",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "05 사이시옷",
+          "text": "측정값 가운데 최대값을 구하였다.",
+          "results": [
+            {
+              "wrong": "최대값을",
+              "right": "최댓값을",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "05 사이시옷",
+          "text": "전세집을 구하고 있다.",
+          "results": [
+            {
+              "wrong": "전세집을",
+              "right": "전셋집을",
+              "status": "found",
+              "engine": "전세집을→전세 집을"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "05 사이시옷",
+          "text": "사용 회수를 줄였다.",
+          "results": [
+            {
+              "wrong": "회수를",
+              "right": "횟수를",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "06 준말",
+          "text": "바람을 쐬였다.",
+          "results": [
+            {
+              "wrong": "쐬였다",
+              "right": "쐬었다",
+              "status": "found",
+              "engine": "쐬였다→쇠였다,싸였다,씨였다,쓰였다,쏘였다"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "07 표준어",
+          "text": "밭에서 상치를 뜯었다.",
+          "results": [
+            {
+              "wrong": "상치를",
+              "right": "상추를",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "07 표준어",
+          "text": "그 둘은 쌍동이다.",
+          "results": [
+            {
+              "wrong": "쌍동이다",
+              "right": "쌍둥이다",
+              "status": "fixedAlt",
+              "engine": "쌍동이다→상동이다,쌍둥이다"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "08 외래어 표기",
+          "text": "메세지를 보냈다.",
+          "results": [
+            {
+              "wrong": "메세지를",
+              "right": "메시지를",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "08 외래어 표기",
+          "text": "텔레비젼을 켰다.",
+          "results": [
+            {
+              "wrong": "텔레비젼을",
+              "right": "텔레비전을",
+              "status": "fixed",
+              "engine": "텔레비젼을→텔레비전을"
+            }
+          ],
+          "falses": [
+            "켰다→겼다,꼈다,켜다,컸다,캤다"
+          ]
+        },
+        {
+          "cat": "08 외래어 표기",
+          "text": "비지니스 회의가 열렸다.",
+          "results": [
+            {
+              "wrong": "비지니스",
+              "right": "비즈니스",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "08 외래어 표기",
+          "text": "악세사리를 샀다.",
+          "results": [
+            {
+              "wrong": "악세사리를",
+              "right": "액세서리를",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "08 외래어 표기",
+          "text": "로보트가 움직였다.",
+          "results": [
+            {
+              "wrong": "로보트가",
+              "right": "로봇이",
+              "status": "found",
+              "engine": "로보트가→보트가"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "09 띄어쓰기-의존명사",
+          "text": "그 사람을 만난지 오래되었다.",
+          "results": [
+            {
+              "wrong": "만난지",
+              "right": "만난 지",
+              "status": "found",
+              "engine": "만난지→만나지,만날지,만한지,만났지,맛난지"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "09 띄어쓰기-의존명사",
+          "text": "보고서를 작성하는데 시간이 걸렸다.",
+          "results": [
+            {
+              "wrong": "작성하는데",
+              "right": "작성하는 데",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "09 띄어쓰기-의존명사",
+          "text": "노력한만큼 결과가 나왔다.",
+          "results": [
+            {
+              "wrong": "노력한만큼",
+              "right": "노력한 만큼",
+              "status": "found",
+              "engine": "노력한만큼→노력함만큼"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "09 띄어쓰기-의존명사",
+          "text": "내가 할것이다.",
+          "results": [
+            {
+              "wrong": "할것이다",
+              "right": "할 것이다",
+              "status": "found",
+              "engine": "할것이다→탈것이다"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "10 띄어쓰기-보조 용언",
+          "text": "그는 집에 가고싶어했다.",
+          "results": [
+            {
+              "wrong": "가고싶어했다",
+              "right": "가고 싶어 했다",
+              "status": "found",
+              "engine": "가고싶어했다→가고 싶어했다"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "11 띄어쓰기-조사",
+          "text": "너 마저 떠나는구나.",
+          "results": [
+            {
+              "wrong": "너 마저",
+              "right": "너마저",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "11 띄어쓰기-조사",
+          "text": "회의 까지 남은 시간",
+          "results": [
+            {
+              "wrong": "회의 까지",
+              "right": "회의까지",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "12 띄어쓰기-단위",
+          "text": "사과 한개를 샀다.",
+          "results": [
+            {
+              "wrong": "한개를",
+              "right": "한 개를",
+              "status": "found",
+              "engine": "한개를→한계를,한기를,한과를,안개를,한패를"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "12 띄어쓰기-단위",
+          "text": "열살 아이가 왔다.",
+          "results": [
+            {
+              "wrong": "열살",
+              "right": "열 살",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "12 띄어쓰기-단위",
+          "text": "차 한대가 지나갔다.",
+          "results": [
+            {
+              "wrong": "한대가",
+              "right": "한 대가",
+              "status": "found",
+              "engine": "한대가→한때가,한도가,현대가,안대가,간대가"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "13 띄어쓰기-붙여 쓸 말",
+          "text": "예산을 지원 하였다.",
+          "results": [
+            {
+              "wrong": "지원 하였다",
+              "right": "지원하였다",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "13 띄어쓰기-붙여 쓸 말",
+          "text": "그 동안 고생 많으셨습니다.",
+          "results": [
+            {
+              "wrong": "그 동안",
+              "right": "그동안",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "13 띄어쓰기-붙여 쓸 말",
+          "text": "매일 공부 한다.",
+          "results": [
+            {
+              "wrong": "공부 한다",
+              "right": "공부한다",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "13 띄어쓰기-붙여 쓸 말",
+          "text": "가장 큰 이유는 다음 과 같다.",
+          "results": [
+            {
+              "wrong": "다음 과",
+              "right": "다음과",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "14 문맥 혼동어",
+          "text": "정답을 모두 맞추었다.",
+          "results": [
+            {
+              "wrong": "맞추었다",
+              "right": "맞히었다",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "14 문맥 혼동어",
+          "text": "편지를 우체국에서 붙였다.",
+          "results": [
+            {
+              "wrong": "붙였다",
+              "right": "부쳤다",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "14 문맥 혼동어",
+          "text": "고무줄을 늘렸다.",
+          "results": [
+            {
+              "wrong": "늘렸다",
+              "right": "늘였다",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "14 문맥 혼동어",
+          "text": "교사로써 책임을 다했다.",
+          "results": [
+            {
+              "wrong": "교사로써",
+              "right": "교사로서",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "14 문맥 혼동어",
+          "text": "대화로서 문제를 풀었다.",
+          "results": [
+            {
+              "wrong": "대화로서",
+              "right": "대화로써",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "14 문맥 혼동어",
+          "text": "물건값을 카드로 결재했다.",
+          "results": [
+            {
+              "wrong": "결재했다",
+              "right": "결제했다",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "14 문맥 혼동어",
+          "text": "이따가 가겠다고 했는데 집에 이따가 갈게.",
+          "results": [
+            {
+              "wrong": "이따가 갈게",
+              "right": "있다가 갈게",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "14 문맥 혼동어",
+          "text": "그 일에 대해 예기를 나누었다.",
+          "results": [
+            {
+              "wrong": "예기를",
+              "right": "얘기를",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "14 문맥 혼동어",
+          "text": "내 생각과 너 생각은 틀리다.",
+          "results": [
+            {
+              "wrong": "틀리다",
+              "right": "다르다",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "15 문장 부호",
+          "text": "보존기간이  지났다.",
+          "results": [
+            {
+              "wrong": "  ",
+              "right": "",
+              "status": "found",
+              "engine": "  → "
+            }
+          ],
+          "falses": []
+        }
+      ]
+    },
+    "blind": {
+      "name": "블라인드(1차)",
+      "primary": false,
+      "total": {
+        "expected": 14,
+        "found": 12,
+        "fixedFirst": 8,
+        "fixedAny": 8,
+        "reported": 12,
+        "correctReports": 12,
+        "falseReports": 0,
+        "sentences": 24,
+        "cleanSentences": 10,
+        "cleanWithFalse": 0,
+        "recall": 0.8571428571428571,
+        "firstCorrect": 0.5714285714285714,
+        "precision": 1
+      },
+      "byCat": {
+        "전체": {
+          "expected": 14,
+          "found": 12,
+          "fixedFirst": 8,
+          "fixedAny": 8,
+          "reported": 12,
+          "correctReports": 12,
+          "falseReports": 0,
+          "sentences": 24,
+          "cleanSentences": 10,
+          "cleanWithFalse": 0,
+          "recall": 0.8571428571428571,
+          "firstCorrect": 0.5714285714285714,
+          "precision": 1
+        }
+      },
+      "ms": 1332,
+      "items": [
+        {
+          "cat": "전체",
+          "text": "보고서 작성시 유의 사항을 안내한다.",
+          "results": [
+            {
+              "wrong": "작성시",
+              "right": "작성 시",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "전체",
+          "text": "직원 상호간에 예의를 지켜야 한다.",
+          "results": [
+            {
+              "wrong": "상호간에",
+              "right": "상호 간에",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "전체",
+          "text": "업무 처리에 만전을 기할것.",
+          "results": [
+            {
+              "wrong": "기할것",
+              "right": "기할 것",
+              "status": "found",
+              "engine": "기할것→기할걸"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "전체",
+          "text": "그 사업은 결국 무산되버렸다.",
+          "results": [
+            {
+              "wrong": "무산되버렸다",
+              "right": "무산돼 버렸다",
+              "status": "found",
+              "engine": "무산되버렸다→무산돼버렸다"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "전체",
+          "text": "신청 기간이 지나서 접수가 안됬다.",
+          "results": [
+            {
+              "wrong": "안됬다",
+              "right": "안 됐다",
+              "status": "found",
+              "engine": "됬→됐"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "전체",
+          "text": "몇 번이나 설명했는 데도 이해하지 못했다.",
+          "results": [
+            {
+              "wrong": "설명했는 데도",
+              "right": "설명했는데도",
+              "status": "found",
+              "engine": "설명했는→설명했든"
+            }
+          ],
+          "falses": []
+        }
+      ]
+    },
+    "holdout": {
+      "name": "사전 외 오류",
+      "primary": false,
+      "total": {
+        "expected": 37,
+        "found": 33,
+        "fixedFirst": 28,
+        "fixedAny": 30,
+        "reported": 33,
+        "correctReports": 33,
+        "falseReports": 0,
+        "sentences": 52,
+        "cleanSentences": 15,
+        "cleanWithFalse": 0,
+        "recall": 0.8918918918918919,
+        "firstCorrect": 0.7567567567567568,
+        "precision": 1
+      },
+      "byCat": {
+        "전체": {
+          "expected": 37,
+          "found": 33,
+          "fixedFirst": 28,
+          "fixedAny": 30,
+          "reported": 33,
+          "correctReports": 33,
+          "falseReports": 0,
+          "sentences": 52,
+          "cleanSentences": 15,
+          "cleanWithFalse": 0,
+          "recall": 0.8918918918918919,
+          "firstCorrect": 0.7567567567567568,
+          "precision": 1
+        }
+      },
+      "ms": 5029,
+      "items": [
+        {
+          "cat": "전체",
+          "text": "업무를 후임자에게 인게했다.",
+          "results": [
+            {
+              "wrong": "인게했다",
+              "right": "인계했다",
+              "status": "found",
+              "engine": "인게했다→인체했다"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "전체",
+          "text": "나즈막히 이야기했다.",
+          "results": [
+            {
+              "wrong": "나즈막히",
+              "right": "나지막이",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "전체",
+          "text": "괜시리 마음이 쓰였다.",
+          "results": [
+            {
+              "wrong": "괜시리",
+              "right": "괜스레",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "전체",
+          "text": "애띤 얼굴의 신입 직원이 왔다.",
+          "results": [
+            {
+              "wrong": "애띤",
+              "right": "앳된",
+              "status": "found",
+              "engine": "애띤→애인,애긴,개띤,애신,애진"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "전체",
+          "text": "남의 물건을 건들이지 마라.",
+          "results": [
+            {
+              "wrong": "건들이지",
+              "right": "건드리지",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "전체",
+          "text": "첫 출근에 마음이 설레였다.",
+          "results": [
+            {
+              "wrong": "설레였다",
+              "right": "설렜다",
+              "status": "found",
+              "engine": "설레였다→설레있다,설레었다,설레왔다,샬레였다,걸레였다"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "전체",
+          "text": "가능한한 빨리 처리하겠습니다.",
+          "results": [
+            {
+              "wrong": "가능한한",
+              "right": "가능한 한",
+              "status": "fixedAlt",
+              "engine": "가능한한→가능 한 한,가능 한한,가능한 한"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "전체",
+          "text": "직원들의 의견을 수렵하였다.",
+          "results": [
+            {
+              "wrong": "수렵하였다",
+              "right": "수렴하였다",
+              "status": "fixedAlt",
+              "engine": "수렵하였다→수려하였다,수립하였다,수령하였다,수렴하였다"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "전체",
+          "text": "그 일에 대해 예기를 나누었다.",
+          "results": [
+            {
+              "wrong": "예기를",
+              "right": "얘기를",
+              "status": "miss",
+              "engine": null
+            }
+          ],
+          "falses": []
+        }
+      ]
+    },
+    "cases": {
+      "name": "개발용",
+      "primary": false,
+      "total": {
+        "expected": 64,
+        "found": 64,
+        "fixedFirst": 62,
+        "fixedAny": 62,
+        "reported": 64,
+        "correctReports": 64,
+        "falseReports": 0,
+        "sentences": 105,
+        "cleanSentences": 42,
+        "cleanWithFalse": 0,
+        "recall": 1,
+        "firstCorrect": 0.96875,
+        "precision": 1
+      },
+      "byCat": {
+        "전체": {
+          "expected": 64,
+          "found": 64,
+          "fixedFirst": 62,
+          "fixedAny": 62,
+          "reported": 64,
+          "correctReports": 64,
+          "falseReports": 0,
+          "sentences": 105,
+          "cleanSentences": 42,
+          "cleanWithFalse": 0,
+          "recall": 1,
+          "firstCorrect": 0.96875,
+          "precision": 1
+        }
+      },
+      "ms": 9137,
+      "items": [
+        {
+          "cat": "전체",
+          "text": "그일은 내일 하자.",
+          "results": [
+            {
+              "wrong": "그일은",
+              "right": "그 일은",
+              "status": "found",
+              "engine": "그일은→그릴은,기일은,과일은,그임은"
+            }
+          ],
+          "falses": []
+        },
+        {
+          "cat": "전체",
+          "text": "이 문서는 보존기간이  지났다.",
+          "results": [
+            {
+              "wrong": "  ",
+              "right": "",
+              "status": "found",
+              "engine": "  → "
+            }
+          ],
+          "falses": []
+        }
+      ]
+    }
+  },
+  "speed": {
+    "loadMs": 3487,
+    "docChars": 21272,
+    "coldMs": 1197,
+    "warmMs": 0.4,
+    "oneLineEditMs": 2.9,
+    "charsPerSecCold": 17769,
+    "sentenceP50Ms": 1,
+    "sentenceP95Ms": 3.4,
+    "sentenceMaxMs": 6.1,
+    "rssMB": 1053,
+    "engineMemMB": 1010
+  },
+  "info": {
+    "version": "0.1.0",
+    "loadMs": 3486,
+    "userWords": 122,
+    "replaceEntries": 145,
+    "kiwi": "kiwi-nlp 0.26.0",
+    "hunspell": "hunspell-dict-ko 0.6.1"
+  }
+}

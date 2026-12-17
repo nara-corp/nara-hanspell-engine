@@ -7,6 +7,9 @@ import { fileURLToPath } from 'node:url';
 import { loadKiwi, loadHunspell } from './analyzers.js';
 import { WordChecker } from './words.js';
 import { spacingIssues } from './spacing.js';
+import { ContextChecker } from './context.js';
+import { joinIssues } from './joins.js';
+import { jamoDistance } from './hangul.js';
 import { runRules, compileReplaceDict } from './rules.js';
 import { words as splitWords } from './hangul.js';
 
@@ -24,16 +27,48 @@ export function loadDictionaries(dictDir) {
     return { word, tag: tag || 'NNG' };
   });
   const ignoreWords = readLines(path.join(dictDir, 'ignore.txt'));
-  const replace = readLines(path.join(dictDir, 'replace.tsv')).map((l) => {
+  const tsv = (file, defCat, defMsg) => readLines(path.join(dictDir, file)).map((l) => {
     const [w, right, message, category] = l.split('\t');
-    if (right == null) return null;
+    if (right == null || !w || w === right) return null;
     const anywhere = w.startsWith('*');
-    return { wrong: anywhere ? w.slice(1) : w, right, message, category, anywhere };
+    const wrong = anywhere ? w.slice(1) : w;
+    return { wrong, right, message: message || (defMsg ? defMsg(wrong, right) : undefined), category: category || defCat, anywhere };
   }).filter(Boolean);
-  return { userWords, ignoreWords, replace };
+  // 우선순위: 기관 사전(replace) > 표준어 > 외래어
+  const replace = [
+    ...tsv('replace.tsv', '맞춤법'),
+    ...tsv('standard.tsv', '맞춤법'),
+    ...tsv('loanwords.tsv', '외래어 표기', (a, b) => `외래어 표기법에 따라 "${b}"(으)로 적습니다.`),
+  ];
+  const saisiot = readLines(path.join(dictDir, 'saisiot.txt')).map((l) => l.split('+')).filter((p) => p.length === 2 && p[0] && p[1]);
+  // 법령 원문에서 뽑은 검증된 어휘(dict/lexicon/*-eojeol.txt, *-nouns.txt)와 기관이 넣은 어휘
+  const lexDir = path.join(dictDir, 'lexicon');
+  const lexEojeol = new Set(), lexNouns = new Set();
+  if (fs.existsSync(lexDir)) {
+    for (const f of fs.readdirSync(lexDir)) {
+      const target = /eojeol/.test(f) ? lexEojeol : /noun/.test(f) ? lexNouns : null;
+      if (target && f.endsWith('.txt')) for (const w of readLines(path.join(lexDir, f))) target.add(w);
+    }
+  }
+  return { userWords, ignoreWords, replace, saisiot, lexEojeol, lexNouns };
 }
 
-// 우선순위: 사전(0) > 문맥 규칙(1) > 낱말 사전(2) > 띄어쓰기(3)
+/** 사이시옷 목록 → 틀린 꼴/바른 꼴 사전(ㅅ 빠진 꼴이 사전에 있는 다른 낱말이면 제외) */
+function saisiotEntries(pairs, isWord) {
+  const out = [];
+  for (const [a, b] of pairs) {
+    const last = a[a.length - 1];
+    const code = last.charCodeAt(0) - 0xac00;
+    if (code < 0 || code > 11171 || code % 28 !== 0) continue; // 앞말 끝에 받침이 없어야 함
+    const withS = a.slice(0, -1) + String.fromCharCode(last.charCodeAt(0) + 19); // ㅅ 받침(19)
+    const wrong = a + b, right = withS + b;
+    if (isWord(wrong)) continue;
+    out.push({ wrong, right, message: `사이시옷을 넣어 "${right}"(으)로 적습니다(한글 맞춤법 제30항).`, category: '사이시옷', anywhere: false });
+  }
+  return out;
+}
+
+// 우선순위: 사전(0) > 문맥 규칙(1) > 헷갈리는 말(2) > 낱말 사전(3) > 띄어쓰기(4)
 function mergeByPriority(lists) {
   const all = [];
   lists.forEach((list, prio) => list.forEach((e) => all.push({ ...e, prio })));
@@ -64,9 +99,11 @@ export async function createEngine(opts = {}) {
     loadKiwi({ modelDir, userWords: dicts.userWords }),
     loadHunspell({ userWords: dicts.userWords }),
   ]);
-  const wc = new WordChecker({ kiwi, hs, userWords: dicts.userWords, ignoreWords: dicts.ignoreWords, maxDistance: opts.maxDistance ?? 2 });
-  const dictRule = compileReplaceDict(dicts.replace);
-  const userSet = new Set(dicts.userWords.map((w) => w.word));
+  const wc = new WordChecker({ kiwi, hs, userWords: dicts.userWords, ignoreWords: dicts.ignoreWords, maxDistance: opts.maxDistance ?? 2, lexEojeol: dicts.lexEojeol, lexNouns: dicts.lexNouns });
+  const saisiot = saisiotEntries(dicts.saisiot, (w) => hs.spell(w) || dicts.lexEojeol.has(w) || dicts.lexNouns.has(w));
+  const dictRule = compileReplaceDict([...dicts.replace, ...saisiot]);
+  const userSet = new Set([...dicts.userWords.map((w) => w.word), ...dicts.lexEojeol]);
+  const ctx = new ContextChecker(kiwi, { threshold: opts.contextThreshold ?? 1.5 });
   const analyzeCache = new Map();
   const lineCache = new Map();
   const loadMs = Date.now() - t0;
@@ -84,7 +121,7 @@ export async function createEngine(opts = {}) {
         const w = ws[k];
         // 앞말과 떨어진 조사: "가신다 처럼" → "가신다처럼"
         const prevW = ws[k - 1];
-        if (prevW && w.rawStart === w.start && prevW.end === prevW.rawStart + prevW.raw.length && wc.isParticleOnly(w.word)) {
+        if (prevW && w.rawStart === w.start && prevW.end === prevW.rawStart + prevW.raw.length && wc.isDetachedParticle(prevW.word, w.word)) {
           wordIssues.push({ start: prevW.start, end: w.end, original: line.slice(prevW.start, w.end), suggestions: [prevW.word + w.word], message: '조사는 앞말에 붙여 씁니다.', category: '띄어쓰기', rule: 'particle-space', level: 'error' });
           continue;
         }
@@ -101,8 +138,13 @@ export async function createEngine(opts = {}) {
         }
       }
     }
-    const spaceIssues = o.spacing ? spacingIssues(kiwi, line, { analyzeCache, userWords: userSet }) : [];
-    const merged = mergeByPriority([dictIssues, ruleIssues, wordIssues, spaceIssues]);
+    const ctxIssues = o.context !== false && o.rules ? ctx.confusions(line) : [];
+    const joinList = o.spacing ? joinIssues(line, { spell: (w) => wc.spell(w), splitOk: (w) => wc.check(w) === null, kiwi }) : [];
+    for (let i = 0; i < wordIssues.length; i++) if (wordIssues[i].rule === 'word:dictionary') wordIssues[i] = ctx.rerank(line, wordIssues[i], jamoDistance);
+    // Kiwi 띄어쓰기 분석은 비용이 크므로, 사전에 없는 4글자 이상 어절이 있는 줄만 분석
+    const needsSpacing = o.spacing && splitWords(line).some((w) => /^[가-힣]{4,}$/.test(w.word) && !wc.spell(w.word));
+    const spaceIssues = needsSpacing ? spacingIssues(kiwi, line, { analyzeCache, userWords: userSet, isWord: (w) => wc.spell(w) }) : [];
+    const merged = mergeByPriority([dictIssues, ruleIssues, joinList, ctxIssues, wordIssues, spaceIssues]);
     if (lineCache.size > 20000) lineCache.delete(lineCache.keys().next().value);
     lineCache.set(key, merged);
     return merged;
@@ -118,6 +160,10 @@ export async function createEngine(opts = {}) {
     check(text, options = {}) {
       const o = { spacing: true, words: true, rules: true, ...options };
       const t = Date.now();
+      // 처음 보는 낱말이 많아도 응답이 늦어지지 않도록 느린 제안 찾기에 시간 예산을 둠(넘으면 다음 요청 때 이어서 검사)
+      wc.deadline = t + (o.budgetMs ?? opts.budgetMs ?? 2000);
+      wc.thorough = !!(o.thorough ?? opts.thorough); // 정밀 모드: 느린 Hunspell 제안까지 모두 사용
+      wc.skipped = 0;
       const src = String(text ?? '');
       const errors = [];
       let off = 0;
@@ -125,10 +171,11 @@ export async function createEngine(opts = {}) {
         if (line.trim()) for (const e of checkLine(line, o)) errors.push({ ...e, start: e.start + off, end: e.end + off });
         off += line.length + 1;
       }
-      return { errors, took: Date.now() - t };
+      wc.deadline = 0;
+      return { errors, took: Date.now() - t, ...(wc.skipped ? { partial: true, skippedWords: wc.skipped } : {}) };
     },
     info() {
-      return { version: VERSION, loadMs, userWords: dicts.userWords.length, replaceEntries: dicts.replace.length, kiwi: 'kiwi-nlp 0.26.0', hunspell: 'hunspell-dict-ko 0.6.1' };
+      return { version: VERSION, loadMs, userWords: dicts.userWords.length, replaceEntries: dicts.replace.length + saisiot.length, lexicon: dicts.lexEojeol.size + dicts.lexNouns.size, kiwi: 'kiwi-nlp 0.26.0', hunspell: 'hunspell-dict-ko 0.6.1' };
     },
     clearCache() { lineCache.clear(); analyzeCache.clear(); wc.cache.clear(); },
   };

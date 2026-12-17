@@ -1,0 +1,103 @@
+[
+  {
+    "id": "20261217-060928",
+    "title": "기준선 v0.1.0 (개선 시작 전)",
+    "version": "0.1.0",
+    "createdAt": "2026-12-17T06:09:28.215Z",
+    "commit": "d0ff0be",
+    "tests": {
+      "passed": 11,
+      "failed": 0
+    },
+    "sealed": {
+      "recall": 0.696969696969697,
+      "firstCorrect": 0.45454545454545453,
+      "precision": 0.8679245283018868,
+      "cleanWithFalse": 6,
+      "cleanSentences": 72
+    },
+    "coverage": {
+      "recall": 0.6702127659574468,
+      "firstCorrect": 0.46808510638297873,
+      "precision": 0.984375,
+      "cleanWithFalse": 0,
+      "cleanSentences": 30
+    },
+    "speed": {
+      "coldMs": 1197,
+      "charsPerSecCold": 17769,
+      "sentenceP95Ms": 3.4,
+      "loadMs": 3487,
+      "rssMB": 1053
+    }
+  },
+  {
+    "id": "20261217-064604",
+    "title": "오탐 감소: 법령 어휘·띄어쓰기 범위 축소·새 사전",
+    "version": "0.1.0",
+    "createdAt": "2026-12-17T06:46:04.893Z",
+    "commit": "d0ff0be",
+    "tests": {
+      "passed": 11,
+      "failed": 0
+    },
+    "sealed": {
+      "recall": 0.7575757575757576,
+      "firstCorrect": 0.6363636363636364,
+      "precision": 0.9615384615384616,
+      "cleanWithFalse": 2,
+      "cleanSentences": 72
+    },
+    "coverage": {
+      "recall": 0.7978723404255319,
+      "firstCorrect": 0.7127659574468085,
+      "precision": 0.9868421052631579,
+      "cleanWithFalse": 0,
+      "cleanSentences": 30
+    },
+    "speed": {
+      "coldMs": 490,
+      "charsPerSecCold": 43454,
+      "sentenceP95Ms": 1.6,
+      "loadMs": 2931,
+      "rssMB": 839
+    }
+  },
+  {
+    "id": "20261217-065518",
+    "title": "문맥 혼동어·붙여 쓰기·속도 개선",
+    "version": "0.1.0",
+    "createdAt": "2026-12-17T06:55:18.122Z",
+    "commit": "d0ff0be",
+    "tests": {
+      "passed": 11,
+      "failed": 0
+    },
+    "sealed": {
+      "recall": 0.9242424242424242,
+      "firstCorrect": 0.8484848484848485,
+      "precision": 0.9682539682539683,
+      "cleanWithFalse": 2,
+      "cleanSentences": 72
+    },
+    "coverage": {
+      "recall": 0.8936170212765957,
+      "firstCorrect": 0.8191489361702128,
+      "precision": 0.9882352941176471,
+      "cleanWithFalse": 0,
+      "cleanSentences": 30
+    },
+    "law": {
+      "per10k": 1.84,
+      "flags": 22,
+      "chars": 119891
+    },
+    "speed": {
+      "coldMs": 109,
+      "charsPerSecCold": 195098,
+      "sentenceP95Ms": 1.3,
+      "loadMs": 3005,
+      "rssMB": 872
+    }
+  }
+]

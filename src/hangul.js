@@ -53,3 +53,27 @@ export function words(text) {
   }
   return out;
 }
+
+/** 한 글자(자모) 고치기 후보: 초성·중성·종성 바꾸기, 받침을 다음 글자로 넘기기(설겆이→설거지) */
+export function edits1(word) {
+  const syl = [...word].map((ch) => {
+    const c = ch.charCodeAt(0) - 0xac00;
+    return c >= 0 && c < 11172 ? [Math.floor(c / 588), Math.floor((c % 588) / 28), c % 28] : null;
+  });
+  if (syl.some((x) => !x)) return [];
+  const make = (arr) => arr.map(([a, b, c]) => String.fromCharCode(0xac00 + a * 588 + b * 28 + c)).join('');
+  const out = new Set();
+  for (let i = 0; i < syl.length; i++) {
+    const [a, b, c] = syl[i];
+    for (let x = 0; x < 19; x++) if (x !== a) { const t = syl.map((y) => [...y]); t[i][0] = x; out.add(make(t)); }
+    for (let x = 0; x < 21; x++) if (x !== b) { const t = syl.map((y) => [...y]); t[i][1] = x; out.add(make(t)); }
+    for (let x = 0; x < 28; x++) if (x !== c) { const t = syl.map((y) => [...y]); t[i][2] = x; out.add(make(t)); }
+    // 받침 ↔ 다음 글자 첫소리(ㅇ) 옮기기
+    const JONG2CHO = { 1: 0, 2: 1, 4: 2, 7: 3, 8: 5, 16: 6, 17: 7, 19: 9, 20: 10, 21: 11, 22: 12, 23: 14, 24: 15, 25: 16, 26: 17, 27: 18 };
+    if (i + 1 < syl.length && c && syl[i + 1][0] === 11 && JONG2CHO[c] !== undefined) {
+      const t = syl.map((y) => [...y]); t[i][2] = 0; t[i + 1][0] = JONG2CHO[c]; out.add(make(t));
+    }
+  }
+  out.delete(word);
+  return [...out];
+}

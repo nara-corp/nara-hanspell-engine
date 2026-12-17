@@ -12,6 +12,7 @@
     "start": "node server/server.js",
     "test": "node test/run-tests.js",
     "eval": "node test/evaluate.js",
+    "report": "node test/report.js",
     "fetch-model": "node scripts/fetch-model.js",
     "pack:offline": "node scripts/pack-offline.js"
   },

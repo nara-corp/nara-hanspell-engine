@@ -48,7 +48,7 @@ await test('맞는 문장에는 규칙 오탐 없음', () => {
 await test('오류 사전', () => {
   const { replace } = loadDictionaries(path.join(here, '..', 'dict'));
   const f = fixes(compileReplaceDict(replace)('몇일 뒤 안됬다고 했으며 왠만하면 금새 끝난다.'));
-  for (const x of ['몇일→며칠', '됬→됐', '왠만→웬만', '금새→금세']) assert.ok(f.includes(x), `${x} 없음: ${f.join()}`);
+  for (const x of ['몇일→며칠', '안됬→안 됐', '왠만→웬만', '금새→금세']) assert.ok(f.includes(x), `${x} 없음: ${f.join()}`);
 });
 
 const hasModel = fs.existsSync(path.join(here, '..', 'models', 'kiwi'));
