@@ -113,6 +113,9 @@ export class ContextChecker {
       const raw = w.raw.slice(0, issue.start - w.rawStart) + s + w.raw.slice(issue.end - w.rawStart);
       return { s, i, v: this.score(this.context(ws, k, raw)) - 1.2 * distance(issue.original, s.replace(/\s/g, '')) };
     }).sort((x, y) => y.v - x.v || x.i - y.i);
-    return { ...issue, suggestions: scored.map((x) => x.s) };
+    const ordered = scored.map((x) => x.s).slice(0, 3);
+    // 설명 문구도 첫 번째 제안에 맞춤
+    const message = /의 잘못으로 보입니다|맞는지 확인하세요/.test(issue.message || '') ? `"${ordered[0]}"의 잘못으로 보입니다.` : issue.message;
+    return { ...issue, suggestions: ordered, message };
   }
 }

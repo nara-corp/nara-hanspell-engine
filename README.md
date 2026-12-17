@@ -6,8 +6,8 @@
 POST http://엔진서버:8090/check   {"text": "몇일 뒤에 보고서를 작셩하엿다. 할수있다."}
 → {"errors":[
      {"start":0,"end":2,"original":"몇일","suggestions":["며칠"],"message":"…","category":"맞춤법"},
-     {"start":10,"end":15,"original":"작셩하엿다","suggestions":["작성하였다"],"category":"맞춤법"},
-     {"start":17,"end":20,"original":"할수있","suggestions":["할 수 있"],"category":"띄어쓰기"}], "took": 12}
+     {"start":11,"end":16,"original":"작셩하엿다","suggestions":["작성하였다"],"category":"맞춤법"},
+     {"start":18,"end":21,"original":"할수있","suggestions":["할 수 있"],"category":"띄어쓰기"}], "took": 12}
 ```
 
 ## 구성

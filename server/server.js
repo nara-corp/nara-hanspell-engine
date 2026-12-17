@@ -64,6 +64,11 @@ const server = http.createServer(async (req, res) => {
       fs.createReadStream(f).pipe(res);
       return;
     }
+    if (req.method === 'GET' && (url.pathname === '/guide' || url.pathname === '/guide.html')) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      fs.createReadStream(path.join(here, 'guide.html')).pipe(res);
+      return;
+    }
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       fs.createReadStream(path.join(here, 'demo.html')).pipe(res);

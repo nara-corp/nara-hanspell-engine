@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nara-hanspell-engine 설명</title>
+<style>
+  :root {
+    --bg: #eef1f5; --paper: #fff; --text: #1a1f27; --muted: #566070; --line: #d5dae2; --brand: #1d3f73;
+    --accent: #1d5bb8; --soft: #e8eef8; --ok: #11733e; --okSoft: #e3f3ea; --warn: #9a5800; --warnSoft: #fdf1dd;
+    --err: #c4161c; --errSoft: #fde6e6; --violet: #5b3fa8; --violetSoft: #eee9fa; --teal: #0d6f78; --tealSoft: #def2f3;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.75; }
+  header { background: var(--brand); color: #fff; padding: 0 20px; display: flex; gap: 6px; align-items: stretch; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; }
+  header b { font-size: 17px; padding: 13px 16px 13px 0; }
+  header a.tab { color: #cfdcf0; text-decoration: none; padding: 13px 16px 0; border-bottom: 3px solid transparent; }
+  header a.tab[aria-current="page"] { color: #fff; border-bottom-color: #fff; font-weight: 700; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 80px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: start; }
+  main { min-width: 0; }
+  nav.toc { position: sticky; top: 76px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; font-size: 14.5px; }
+  nav.toc b { display: block; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+  nav.toc a { display: block; color: var(--text); text-decoration: none; padding: 4px 0; }
+  nav.toc a:hover { color: var(--accent); }
+  nav.toc a.sub { padding-left: 12px; font-size: 13.5px; color: var(--muted); }
+  main section { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 28px 32px; margin-bottom: 22px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  h2 { font-size: 21px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--soft); }
+  h3 { font-size: 17px; margin: 26px 0 8px; }
+  p { margin: 8px 0; }
+  .lead { font-size: 17px; color: #33405a; }
+  .muted { color: var(--muted); font-size: 14.5px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 18px 0 4px; }
+  .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: #fbfcfe; }
+  .kpi .k { font-size: 13px; color: var(--muted); }
+  .kpi .v { font-size: 25px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  figure { margin: 18px 0 8px; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; text-align: center; }
+  svg text { font-family: "Malgun Gothic", "맑은 고딕", sans-serif; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 10px 0; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); color: #33405a; }
+  code { font-family: Consolas, "D2Coding", monospace; font-size: 14px; background: #f2f4f8; padding: 1px 5px; border-radius: 4px; }
+  pre { background: #1e2633; color: #e6edf6; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+  pre code { background: none; padding: 0; color: inherit; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 10px 0; }
+  .steps li { position: relative; padding: 4px 0 4px 40px; margin: 6px 0; }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 14px; }
+  .note { background: var(--warnSoft); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 4px; font-size: 15px; margin: 12px 0; }
+  .good { background: var(--okSoft); border-left: 4px solid var(--ok); padding: 10px 14px; border-radius: 4px; font-size: 15px; margin: 12px 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .two > div { min-width: 0; }
+  .tag { display: inline-block; font-size: 12.5px; padding: 1px 8px; border-radius: 10px; background: var(--soft); color: var(--accent); margin-right: 4px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } nav.toc { position: static; } .two { grid-template-columns: 1fr; } main section { padding: 20px 18px; } }
+</style>
+</head>
+<body>
+<header>
+  <b>nara-hanspell-engine</b>
+  <a class="tab" href="./">시험하기</a>
+  <a class="tab" href="./#report">테스트·성능 리포트</a>
+  <a class="tab" href="guide" aria-current="page">엔진 설명</a>
+</header>
+<div class="wrap">
+  <nav class="toc" aria-label="목차">
+    <b>목차</b>
+    <a href="#overview">1. 개요</a>
+    <a href="#arch">2. 전체 구조</a>
+    <a href="#pipeline">3. 검사 과정</a>
+    <a href="#word">4. 낱말 검사 자세히</a>
+    <a href="#context">5. 헷갈리는 말 판단</a>
+    <a href="#data">6. 구성 요소와 데이터</a>
+    <a href="#embed">7. 임베딩(연동) 방법</a>
+    <a class="sub" href="#embed-lawmaker">입안기 연결</a>
+    <a class="sub" href="#embed-api">다른 시스템(API)</a>
+    <a class="sub" href="#embed-lib">라이브러리로 쓰기</a>
+    <a class="sub" href="#embed-deploy">폐쇄망 설치</a>
+    <a class="sub" href="#embed-security">보안</a>
+  </nav>
+  <main>
+    <!-- 1. 개요 -->
+    <section id="overview">
+      <h1>nara-hanspell-engine</h1>
+      <p class="lead">폐쇄망 안에서 동작하는 한국어 맞춤법·띄어쓰기 검사 엔진입니다. 외부 인터넷에 연결하지 않고 기관 내부 서버 한 대에서 돌아가며, 법령안 입안기·규정관리 시스템 등 여러 시스템이 같은 엔진을 함께 씁니다.</p>
+      <div class="kpis" id="kpis">
+        <div class="kpi"><div class="k">오류를 잡은 비율</div><div class="v" data-k="recall">-</div></div>
+        <div class="kpi"><div class="k">첫 번째 제안이 정답</div><div class="v" data-k="first">-</div></div>
+        <div class="kpi"><div class="k">맞게 지적한 비율</div><div class="v" data-k="precision">-</div></div>
+        <div class="kpi"><div class="k">법령 원문 오탐(1만 자당)</div><div class="v" data-k="law">-</div></div>
+        <div class="kpi"><div class="k">처리 속도</div><div class="v" data-k="speed">-</div></div>
+      </div>
+      <p class="muted" id="kpiNote">숫자는 가장 최근 리포트(봉인 평가 기준)에서 자동으로 가져옵니다.</p>
+      <h3>특징</h3>
+      <table>
+        <tr><th style="width:26%">외부 연결 없음</th><td>모델·사전·규칙이 모두 엔진 폴더 안에 있습니다. 검사하는 문서 내용이 기관 밖으로 나가지 않습니다.</td></tr>
+        <tr><th>오탐을 줄이는 설계</th><td>맞는 말에 빨간 줄이 가는 것을 가장 큰 불편으로 보고, 법령 3,072개에서 뽑은 검증 어휘(약 20만 개)로 행정·법령 용어를 오류로 보지 않게 했습니다.</td></tr>
+        <tr><th>문맥 판단</th><td>형태소 분석기 Kiwi의 언어 모델로 "맞히다/맞추다", "로서/로써", "결재/결제"처럼 둘 다 맞는 말인 경우 문맥에 맞는 쪽을 고릅니다.</td></tr>
+        <tr><th>빠른 응답</th><td>줄 단위로 결과를 기억해 두어, 문서를 고칠 때는 바뀐 줄만 다시 검사합니다(한 줄 수정 후 약 1ms).</td></tr>
+        <tr><th>기관 맞춤</th><td>기관 용어·틀린 말 목록을 메모장으로 고치는 사전 파일로 관리합니다.</td></tr>
+      </table>
+    </section>
+
+    <!-- 2. 전체 구조 -->
+    <section id="arch">
+      <h2>2. 전체 구조</h2>
+      <p>엔진은 내부망 서버에서 HTTP 서비스로 실행됩니다. 각 시스템은 검사할 글을 <code>POST /check</code>로 보내고, 틀린 곳의 위치와 고칠 말을 받아 화면에 표시합니다.</p>
+      <figure>
+        <svg viewBox="0 0 1000 400" role="img" aria-label="전체 구조: 여러 시스템이 내부망의 엔진 서버를 호출하고 외부 인터넷과는 연결되지 않음">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d5bb8"/></marker>
+            <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#11733e"/></marker>
+          </defs>
+          <rect x="10" y="10" width="760" height="380" rx="14" fill="#f6f8fc" stroke="#9aa4b2" stroke-dasharray="6 5"/>
+          <text x="30" y="38" font-size="15" font-weight="700" fill="#33405a">기관 내부망(폐쇄망)</text>
+          <!-- 클라이언트 -->
+          <g font-size="15">
+            <rect x="40" y="70" width="210" height="72" rx="10" fill="#fff" stroke="#1d5bb8" stroke-width="1.6"/>
+            <text x="145" y="100" text-anchor="middle" font-weight="700">법령안 입안기</text>
+            <text x="145" y="124" text-anchor="middle" font-size="13" fill="#566070">브라우저 · 단일 파일</text>
+            <rect x="40" y="166" width="210" height="72" rx="10" fill="#fff" stroke="#1d5bb8" stroke-width="1.6"/>
+            <text x="145" y="196" text-anchor="middle" font-weight="700">규정관리 시스템</text>
+            <text x="145" y="220" text-anchor="middle" font-size="13" fill="#566070">Java 서버 등</text>
+            <rect x="40" y="262" width="210" height="72" rx="10" fill="#fff" stroke="#1d5bb8" stroke-width="1.6"/>
+            <text x="145" y="292" text-anchor="middle" font-weight="700">그 밖의 업무 시스템</text>
+            <text x="145" y="316" text-anchor="middle" font-size="13" fill="#566070">그룹웨어·결재 등</text>
+          </g>
+          <!-- 화살표 -->
+          <g stroke="#1d5bb8" stroke-width="2" fill="none">
+            <path d="M250 106 C330 106 330 200 400 200" marker-end="url(#ar)"/>
+            <path d="M250 202 L400 202" marker-end="url(#ar)"/>
+            <path d="M250 298 C330 298 330 204 400 204" marker-end="url(#ar)"/>
+          </g>
+          <text x="318" y="188" font-size="13" fill="#1d5bb8" text-anchor="middle">POST /check</text>
+          <text x="318" y="224" font-size="12" fill="#566070" text-anchor="middle">글(JSON)</text>
+          <!-- 서버 -->
+          <rect x="405" y="70" width="340" height="264" rx="12" fill="#fff" stroke="#1d3f73" stroke-width="2"/>
+          <rect x="405" y="70" width="340" height="40" rx="12" fill="#1d3f73"/>
+          <rect x="405" y="96" width="340" height="14" fill="#1d3f73"/>
+          <text x="575" y="96" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">엔진 서버 (포트 8090)</text>
+          <g font-size="14">
+            <rect x="425" y="126" width="300" height="40" rx="8" fill="#e8eef8"/><text x="575" y="151" text-anchor="middle">HTTP 서버 · 줄 단위 결과 기억</text>
+            <rect x="425" y="176" width="300" height="40" rx="8" fill="#eee9fa"/><text x="575" y="201" text-anchor="middle">nara-hanspell-engine (5단계 검사)</text>
+            <rect x="425" y="226" width="145" height="40" rx="8" fill="#def2f3"/><text x="497" y="251" text-anchor="middle">Kiwi 모델</text>
+            <rect x="580" y="226" width="145" height="40" rx="8" fill="#def2f3"/><text x="652" y="251" text-anchor="middle">Hunspell 사전</text>
+            <rect x="425" y="276" width="300" height="40" rx="8" fill="#fdf1dd"/><text x="575" y="301" text-anchor="middle">기관 사전 · 법령 어휘 (dict/)</text>
+          </g>
+          <!-- 결과 화살표 -->
+          <path d="M400 236 C330 236 320 250 255 250" stroke="#11733e" stroke-width="2" fill="none" marker-end="url(#arg)"/>
+          <text x="330" y="268" font-size="12" fill="#11733e" text-anchor="middle">위치·고칠 말·설명</text>
+          <!-- 인터넷 -->
+          <g>
+            <rect x="800" y="150" width="180" height="110" rx="12" fill="#fde6e6" stroke="#c4161c" stroke-width="1.6"/>
+            <text x="890" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#c4161c">외부 인터넷</text>
+            <text x="890" y="216" text-anchor="middle" font-size="13" fill="#7a2a2a">연결하지 않음</text>
+            <text x="890" y="238" text-anchor="middle" font-size="13" fill="#7a2a2a">문서가 밖으로 나가지 않음</text>
+            <line x1="770" y1="205" x2="800" y2="205" stroke="#c4161c" stroke-width="2.5"/>
+            <text x="785" y="200" text-anchor="middle" font-size="18" fill="#c4161c" font-weight="700">✕</text>
+          </g>
+        </svg>
+        <figcaption>그림 1. 여러 시스템이 내부망의 엔진 서버 한 대를 함께 씁니다.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 3. 검사 과정 -->
+    <section id="pipeline">
+      <h2>3. 검사 과정</h2>
+      <p>들어온 글을 줄 단위로 나누고, 한 줄을 다섯 단계가 각각 검사합니다. 같은 곳을 여러 단계가 지적하면 <b>확실한 단계(위쪽)의 결과를 남깁니다.</b> 줄마다 결과를 기억해 두므로 문서 일부를 고치면 바뀐 줄만 다시 검사합니다.</p>
+      <figure>
+        <svg viewBox="0 0 1000 470" role="img" aria-label="검사 과정: 문서를 줄로 나누고 다섯 단계 검사 후 우선순위로 합쳐 결과를 냄">
+          <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#566070"/></marker></defs>
+          <!-- 입력 -->
+          <rect x="10" y="185" width="130" height="90" rx="10" fill="#fff" stroke="#566070" stroke-width="1.5"/>
+          <text x="75" y="222" text-anchor="middle" font-size="15" font-weight="700">검사할 글</text>
+          <text x="75" y="246" text-anchor="middle" font-size="12.5" fill="#566070">문서 전체</text>
+          <path d="M140 230 L180 230" stroke="#566070" stroke-width="2" marker-end="url(#a2)"/>
+          <rect x="185" y="175" width="135" height="110" rx="10" fill="#e8eef8" stroke="#1d5bb8"/>
+          <text x="252" y="213" text-anchor="middle" font-size="15" font-weight="700">줄로 나누기</text>
+          <text x="252" y="237" text-anchor="middle" font-size="12.5" fill="#33405a">기억된 줄은</text>
+          <text x="252" y="256" text-anchor="middle" font-size="12.5" fill="#33405a">바로 결과 사용</text>
+          <!-- 분기 -->
+          <g stroke="#566070" stroke-width="1.8" fill="none">
+            <path d="M320 230 C350 230 350 60 380 60" marker-end="url(#a2)"/>
+            <path d="M320 230 C350 230 350 145 380 145" marker-end="url(#a2)"/>
+            <path d="M320 230 L380 230" marker-end="url(#a2)"/>
+            <path d="M320 230 C350 230 350 315 380 315" marker-end="url(#a2)"/>
+            <path d="M320 230 C350 230 350 400 380 400" marker-end="url(#a2)"/>
+          </g>
+          <g font-size="14">
+            <rect x="385" y="25" width="370" height="70" rx="10" fill="#fdf1dd" stroke="#9a5800"/>
+            <text x="400" y="52" font-weight="700">① 오류 사전</text><text x="400" y="76" font-size="12.5" fill="#5b4520">몇일→며칠, 메세지→메시지, 등교길→등굣길 (약 500개)</text>
+            <rect x="385" y="110" width="370" height="70" rx="10" fill="#fdf1dd" stroke="#9a5800"/>
+            <text x="400" y="137" font-weight="700">② 문맥 규칙</text><text x="400" y="161" font-size="12.5" fill="#5b4520">율/률, -지 않다, -어야 한다, 이중 피동, -ㄹ게 …</text>
+            <rect x="385" y="195" width="370" height="70" rx="10" fill="#eee9fa" stroke="#5b3fa8"/>
+            <text x="400" y="222" font-weight="700">③ 헷갈리는 말</text><text x="400" y="246" font-size="12.5" fill="#3d2b70">맞히다/맞추다, 로서/로써, 결재/결제 (언어 모델 점수)</text>
+            <rect x="385" y="280" width="370" height="70" rx="10" fill="#def2f3" stroke="#0d6f78"/>
+            <text x="400" y="307" font-weight="700">④ 낱말 검사</text><text x="400" y="331" font-size="12.5" fill="#0a4c52">사전에 없는 말 찾기 → 가까운 말 제안 (4장)</text>
+            <rect x="385" y="365" width="370" height="70" rx="10" fill="#def2f3" stroke="#0d6f78"/>
+            <text x="400" y="392" font-weight="700">⑤ 띄어쓰기</text><text x="400" y="416" font-size="12.5" fill="#0a4c52">기분이좋다, 공부 한다, 그 동안, 한개 …</text>
+          </g>
+          <g stroke="#566070" stroke-width="1.8" fill="none">
+            <path d="M755 60 C790 60 790 230 820 230"/>
+            <path d="M755 145 C790 145 790 230 820 230"/>
+            <path d="M755 230 L820 230"/>
+            <path d="M755 315 C790 315 790 230 820 230"/>
+            <path d="M755 400 C790 400 790 230 820 230" marker-end="url(#a2)"/>
+          </g>
+          <rect x="825" y="160" width="165" height="140" rx="10" fill="#e3f3ea" stroke="#11733e" stroke-width="1.6"/>
+          <text x="907" y="196" text-anchor="middle" font-size="15" font-weight="700">우선순위로 합침</text>
+          <text x="907" y="222" text-anchor="middle" font-size="12.5" fill="#1d4d33">겹치면 위 단계 결과</text>
+          <text x="907" y="250" text-anchor="middle" font-size="12.5" fill="#1d4d33">→ 위치·고칠 말·</text>
+          <text x="907" y="270" text-anchor="middle" font-size="12.5" fill="#1d4d33">설명·종류</text>
+        </svg>
+        <figcaption>그림 2. 다섯 단계 검사와 결과 합치기. 위쪽 단계일수록 확실한 판단입니다.</figcaption>
+      </figure>
+      <table>
+        <tr><th style="width:18%">단계</th><th>하는 일</th><th style="width:28%">근거</th></tr>
+        <tr><td>① 오류 사전</td><td>늘 틀리는 말을 바로 고칩니다. 사이시옷은 "앞말+뒷말" 목록에서 틀린 꼴을 자동으로 만듭니다.</td><td><code>dict/replace.tsv</code>, <code>standard.tsv</code>, <code>loanwords.tsv</code>, <code>saisiot.txt</code></td></tr>
+        <tr><td>② 문맥 규칙</td><td>글자 모양만으로 판단할 수 있는 규칙(받침에 따른 율/률, "-지 안다" 등)을 적용합니다.</td><td>한글 맞춤법 규정</td></tr>
+        <tr><td>③ 헷갈리는 말</td><td>둘 다 맞는 말이지만 문맥상 하나만 맞는 경우, 바꾼 문장이 확실히 더 자연스러울 때만 지적합니다.</td><td>Kiwi 언어 모델(5장)</td></tr>
+        <tr><td>④ 낱말 검사</td><td>사전에 없는 낱말을 찾고 가장 그럴듯한 고칠 말을 제안합니다.</td><td>Hunspell 사전, 법령 어휘, Kiwi(4장)</td></tr>
+        <tr><td>⑤ 띄어쓰기</td><td>조사·어미 뒤에 붙여 쓴 말, 띄어 쓴 "명사+하다", 한 낱말을 띄어 쓴 경우, 수+단위를 고칩니다. 명사끼리 붙여 쓴 전문 용어는 허용합니다.</td><td>Kiwi 띄어쓰기 모델, 규칙</td></tr>
+      </table>
+    </section>
+
+    <!-- 4. 낱말 검사 -->
+    <section id="word">
+      <h2>4. 낱말 검사 자세히</h2>
+      <p>낱말 검사는 "맞는 말을 틀렸다고 하지 않기"와 "틀린 말은 빠르게 찾기"를 함께 해야 합니다. 그래서 통과 조건을 여러 겹으로 두고, 모두 통과하지 못한 낱말만 오류로 봅니다.</p>
+      <figure>
+        <svg viewBox="0 0 1000 560" role="img" aria-label="낱말 검사 흐름도">
+          <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#566070"/></marker></defs>
+          <g font-size="14">
+            <rect x="330" y="10" width="300" height="46" rx="23" fill="#1d3f73"/><text x="480" y="39" text-anchor="middle" fill="#fff" font-weight="700">어절 하나 (예: 작셩하엿다)</text>
+            <path d="M480 56 L480 80" stroke="#566070" stroke-width="2" marker-end="url(#a3)"/>
+            <!-- 판단 1 -->
+            <rect x="280" y="84" width="400" height="56" rx="8" fill="#fff" stroke="#0d6f78" stroke-width="1.6"/>
+            <text x="480" y="108" text-anchor="middle" font-weight="700">사전에 있는가?</text>
+            <text x="480" y="128" text-anchor="middle" font-size="12.5" fill="#566070">Hunspell 사전 · 법령 어휘 20만 · 기관 사전</text>
+            <path d="M680 112 L790 112" stroke="#11733e" stroke-width="2" marker-end="url(#a3)"/><text x="735" y="104" text-anchor="middle" font-size="12.5" fill="#11733e">예</text>
+            <path d="M480 140 L480 168" stroke="#566070" stroke-width="2" marker-end="url(#a3)"/><text x="494" y="160" font-size="12.5" fill="#c4161c">아니오</text>
+            <!-- 판단 2 -->
+            <rect x="280" y="172" width="400" height="66" rx="8" fill="#fff" stroke="#0d6f78" stroke-width="1.6"/>
+            <text x="480" y="196" text-anchor="middle" font-weight="700">아는 말 + 조사·어미로 나뉘는가?</text>
+            <text x="480" y="216" text-anchor="middle" font-size="12.5" fill="#566070">뒷부분은 대리 명사로 확인: 작셩+하엿다 → "공부하엿다"?</text>
+            <text x="480" y="232" text-anchor="middle" font-size="12.5" fill="#566070">결격사유+의 ✓ · 임용+한다 ✓ · 항+에서 ✓</text>
+            <path d="M680 205 L790 205" stroke="#11733e" stroke-width="2" marker-end="url(#a3)"/><text x="735" y="197" text-anchor="middle" font-size="12.5" fill="#11733e">예</text>
+            <path d="M480 238 L480 266" stroke="#566070" stroke-width="2" marker-end="url(#a3)"/><text x="494" y="258" font-size="12.5" fill="#c4161c">아니오</text>
+            <!-- 판단 3 -->
+            <rect x="280" y="270" width="400" height="56" rx="8" fill="#fff" stroke="#0d6f78" stroke-width="1.6"/>
+            <text x="480" y="294" text-anchor="middle" font-weight="700">사전에 있는 말들의 합성어인가?</text>
+            <text x="480" y="314" text-anchor="middle" font-size="12.5" fill="#566070">위임+전결 ✓ · 출장+비 ✓ · 역+활 ✗(한 글자씩은 불인정)</text>
+            <path d="M680 298 L790 298" stroke="#11733e" stroke-width="2" marker-end="url(#a3)"/><text x="735" y="290" text-anchor="middle" font-size="12.5" fill="#11733e">예</text>
+            <path d="M480 326 L480 354" stroke="#566070" stroke-width="2" marker-end="url(#a3)"/><text x="494" y="346" font-size="12.5" fill="#c4161c">아니오 → 오류 후보</text>
+            <!-- 후보 찾기 -->
+            <rect x="200" y="358" width="560" height="96" rx="10" fill="#eee9fa" stroke="#5b3fa8" stroke-width="1.6"/>
+            <text x="480" y="384" text-anchor="middle" font-weight="700">고칠 말 찾기</text>
+            <text x="480" y="406" text-anchor="middle" font-size="12.5" fill="#3d2b70">① 자모 하나 고친 말 중 사전에 있는 말(빠름, 약 2ms)</text>
+            <text x="480" y="426" text-anchor="middle" font-size="12.5" fill="#3d2b70">② 명사·어미를 따로 고쳐 다시 붙이기: 작셩→작성, 하엿다→하였다</text>
+            <text x="480" y="446" text-anchor="middle" font-size="12.5" fill="#3d2b70">③ 긴 어절의 띄어쓰기는 Hunspell 제안(느려서 필요할 때만)</text>
+            <path d="M480 454 L480 482" stroke="#566070" stroke-width="2" marker-end="url(#a3)"/>
+            <rect x="280" y="486" width="400" height="56" rx="8" fill="#e8eef8" stroke="#1d5bb8" stroke-width="1.6"/>
+            <text x="480" y="510" text-anchor="middle" font-weight="700">문맥 점수로 후보 순서 정하기</text>
+            <text x="480" y="530" text-anchor="middle" font-size="12.5" fill="#566070">앞뒤 4어절과 함께 가장 자연스러운 말을 첫 번째로</text>
+            <path d="M680 514 L790 514" stroke="#c4161c" stroke-width="2" marker-end="url(#a3)"/>
+          </g>
+          <!-- 결과 -->
+          <rect x="795" y="84" width="190" height="240" rx="10" fill="#e3f3ea" stroke="#11733e" stroke-width="1.6"/>
+          <text x="890" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#11733e">통과</text>
+          <text x="890" y="214" text-anchor="middle" font-size="12.5" fill="#1d4d33">빨간 줄 없음</text>
+          <rect x="795" y="486" width="190" height="56" rx="10" fill="#fde6e6" stroke="#c4161c" stroke-width="1.6"/>
+          <text x="890" y="511" text-anchor="middle" font-size="15" font-weight="700" fill="#c4161c">지적</text>
+          <text x="890" y="530" text-anchor="middle" font-size="12.5" fill="#7a2a2a">작셩하엿다 → 작성하였다</text>
+        </svg>
+        <figcaption>그림 3. 낱말 검사 흐름. 통과 조건이 여러 겹이라 행정·법령 용어를 오류로 잘못 보지 않습니다.</figcaption>
+      </figure>
+      <div class="good"><b>대리 명사</b>: 사전은 "임용" 같은 전문 용어를 모를 수 있습니다. 이때 명사를 "공부", "책" 같은 익숙한 말로 바꿔 뒷부분(조사·어미)만 사전에 물어봅니다. "임용한다"는 "공부한다"가 맞으므로 통과하고, "작성하엿다"는 "공부하엿다"가 틀리므로 오류로 찾습니다.</div>
+    </section>
+
+    <!-- 5. 헷갈리는 말 -->
+    <section id="context">
+      <h2>5. 헷갈리는 말 판단</h2>
+      <p>"맞추다"와 "맞히다"처럼 둘 다 사전에 있는 말은 사전만으로 틀렸는지 알 수 없습니다. 엔진은 해당 낱말을 다른 쪽으로 바꾼 문장을 만들어, 형태소 분석기 Kiwi의 <b>언어 모델 점수</b>(문장이 얼마나 자연스러운지)를 비교합니다. 바꾼 문장이 <b>기준값 이상 확실히</b> 자연스러울 때만 지적합니다.</p>
+      <figure>
+        <svg viewBox="0 0 1000 300" role="img" aria-label="헷갈리는 말 판단 예시와 점수 차">
+          <g font-size="14">
+            <text x="20" y="30" font-weight="700">예시 문장과 점수 차(바꾼 문장 − 원래 문장)</text>
+            <line x1="520" y1="45" x2="520" y2="280" stroke="#9aa4b2"/>
+            <line x1="640" y1="45" x2="640" y2="280" stroke="#c4161c" stroke-dasharray="5 4"/>
+            <text x="640" y="292" text-anchor="middle" font-size="12" fill="#c4161c">지적 기준 +1.5</text>
+            <text x="520" y="292" text-anchor="middle" font-size="12" fill="#566070">0</text>
+            <!-- 행들: 스케일 1점=24px -->
+            <text x="20" y="72">편지를 우체국에서 <tspan font-weight="700">붙였다</tspan> → 부쳤다</text>
+            <rect x="520" y="58" width="52" height="20" fill="#5b3fa8" opacity=".85"/><text x="580" y="73" font-size="12.5">+2.2 지적</text>
+            <text x="20" y="112"><tspan font-weight="700">교사로써</tspan> 책임을 다했다 → 교사로서</text>
+            <rect x="520" y="98" width="143" height="20" fill="#5b3fa8" opacity=".85"/><text x="670" y="113" font-size="12.5">+6.0 지적</text>
+            <text x="20" y="152">부장님의 <tspan font-weight="700">결제</tspan>를 받았다 → 결재</text>
+            <rect x="520" y="138" width="137" height="20" fill="#5b3fa8" opacity=".85"/><text x="664" y="153" font-size="12.5">+5.7 지적</text>
+            <text x="20" y="192">카드로 <tspan font-weight="700">결제</tspan>했다 (맞음) → 결재?</text>
+            <rect x="321" y="178" width="199" height="20" fill="#11733e" opacity=".8"/><text x="510" y="193" text-anchor="end" font-size="12.5" fill="#fff">−8.3 그대로 둠</text>
+            <text x="20" y="232">종이를 <tspan font-weight="700">반듯이</tspan> 접었다 (맞음) → 반드시?</text>
+            <rect x="511" y="218" width="9" height="20" fill="#11733e" opacity=".8"/><text x="505" y="233" text-anchor="end" font-size="12.5">−0.4 그대로 둠</text>
+            <text x="20" y="272">정답을 모두 <tspan font-weight="700">맞추었다</tspan> → 맞히었다</text>
+            <rect x="520" y="258" width="13" height="20" fill="#9a5800" opacity=".8"/><text x="540" y="273" font-size="12.5">+0.6 기준 미달(놓침)</text>
+          </g>
+        </svg>
+        <figcaption>그림 4. 점수 차가 기준(+1.5)을 넘을 때만 지적합니다. 기준을 높게 두어 맞는 말을 건드리지 않는 대신, 차이가 작은 경우는 놓칠 수 있습니다.</figcaption>
+      </figure>
+      <p class="muted">지금은 25쌍(맞히다/맞추다, 부치다/붙이다, 늘리다/늘이다, 가리키다/가르치다, 다르다/틀리다, 로서/로써, 결재/결제, 지양/지향, 개발/계발 등)을 판단합니다. 법령 원문처럼 둘 다 쓰일 수 있는 쌍(로서/로써, 개발/계발)은 기준을 더 높였고, "갈음"처럼 법령에서 늘 맞게 쓰는 말은 한쪽 방향만 검사합니다.</p>
+    </section>
+
+    <!-- 6. 구성 요소 -->
+    <section id="data">
+      <h2>6. 구성 요소와 데이터</h2>
+      <table>
+        <tr><th style="width:24%">구성 요소</th><th>역할</th><th style="width:22%">라이선스·출처</th></tr>
+        <tr><td>Kiwi 0.26 (C++ → WebAssembly)</td><td>형태소 분석, 언어 모델 점수, 띄어쓰기 교정</td><td>Apache 2.0</td></tr>
+        <tr><td>Hunspell + 한국어 사전</td><td>낱말이 사전에 있는지 확인, 고칠 말 후보</td><td>MPL 1.1 · 일부 데이터 CC BY 4.0(출처 표시)</td></tr>
+        <tr><td>법령 검증 어휘(약 20만 개)</td><td>행정·법령 용어 오탐 방지. 법령 2곳 이상에 나온 어절·명사</td><td>법령 원문(저작권 비보호)에서 자동 추출</td></tr>
+        <tr><td>오류·표준어·외래어·사이시옷 사전</td><td>자주 틀리는 말을 바로 고침</td><td>규범을 바탕으로 직접 작성</td></tr>
+        <tr><td>기관 사전(<code>dict/user-words.txt</code> 등)</td><td>기관명·직제·전문 용어 등록, 틀린 말 추가</td><td>기관이 관리</td></tr>
+        <tr><td>Node.js 서버</td><td>HTTP 서비스, 결과 기억, 시험 화면·리포트</td><td>MIT (오프라인 묶음에 포함 가능)</td></tr>
+      </table>
+      <p class="muted">무거운 계산은 C++로 작성된 Kiwi·Hunspell이 WebAssembly로 실행하며, JavaScript는 이를 연결하고 규칙을 적용합니다. WebAssembly 방식이라 운영체제에 관계없이 같은 묶음 하나로 설치할 수 있습니다.</p>
+    </section>
+
+    <!-- 7. 임베딩 -->
+    <section id="embed">
+      <h2>7. 임베딩(연동) 방법</h2>
+      <p>엔진은 <b>내부망 서버 한 대에서 HTTP 서비스로 실행</b>하고, 각 시스템은 그 주소를 불러 씁니다. 시스템마다 엔진을 따로 넣지 않으므로 사전을 한 곳에서만 고치면 모든 시스템에 반영됩니다.</p>
+
+      <h3 id="embed-lawmaker">7-1. 법령안 입안기 연결</h3>
+      <figure>
+        <svg viewBox="0 0 1000 330" role="img" aria-label="입안기 연동 순서도">
+          <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d5bb8"/></marker>
+            <marker id="a4g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#11733e"/></marker></defs>
+          <g font-size="14" font-weight="700" text-anchor="middle">
+            <rect x="60" y="14" width="180" height="40" rx="8" fill="#e8eef8"/><text x="150" y="40">사용자</text>
+            <rect x="410" y="14" width="180" height="40" rx="8" fill="#e8eef8"/><text x="500" y="40">입안기(브라우저)</text>
+            <rect x="760" y="14" width="180" height="40" rx="8" fill="#eee9fa"/><text x="850" y="40">엔진 서버</text>
+          </g>
+          <g stroke="#9aa4b2" stroke-dasharray="4 4"><line x1="150" y1="54" x2="150" y2="320"/><line x1="500" y1="54" x2="500" y2="320"/><line x1="850" y1="54" x2="850" y2="320"/></g>
+          <g font-size="13">
+            <path d="M150 85 L495 85" stroke="#1d5bb8" stroke-width="2" marker-end="url(#a4)"/><text x="322" y="78" text-anchor="middle">개정안 입력</text>
+            <rect x="505" y="98" width="230" height="34" rx="6" fill="#fff" stroke="#9aa4b2"/><text x="620" y="120" text-anchor="middle">① 내장 검사(법령 표기) 즉시 표시</text>
+            <rect x="505" y="142" width="230" height="34" rx="6" fill="#fff" stroke="#9aa4b2"/><text x="620" y="164" text-anchor="middle">② 입력이 0.9초 멈추면</text>
+            <path d="M505 196 L845 196" stroke="#1d5bb8" stroke-width="2" marker-end="url(#a4)"/><text x="675" y="190" text-anchor="middle">POST /check { text }</text>
+            <rect x="860" y="208" width="120" height="34" rx="6" fill="#fff" stroke="#9aa4b2"/><text x="920" y="230" text-anchor="middle">바뀐 줄만 검사</text>
+            <path d="M845 258 L505 258" stroke="#11733e" stroke-width="2" marker-end="url(#a4g)"/><text x="675" y="252" text-anchor="middle">{ errors: [위치, 고칠 말, 설명] }</text>
+            <path d="M495 296 L155 296" stroke="#11733e" stroke-width="2" marker-end="url(#a4g)"/><text x="322" y="290" text-anchor="middle">빨간 물결선 · 오른쪽 클릭 · F7</text>
+          </g>
+        </svg>
+        <figcaption>그림 5. 입안기는 입력이 멈출 때마다 엔진에 검사를 맡기고 결과를 물결선으로 보여 줍니다.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>입안기 리본의 <b>[설정]</b>에 엔진 주소(예: <code>http://10.0.0.5:8090</code>)를 넣고 [연결 시험]을 누릅니다.</li>
+        <li>단일 파일 입안기는 <code>법령안입안기.html?spell=http://10.0.0.5:8090</code>처럼 열어도 됩니다.</li>
+        <li>다른 시스템에 입안기를 붙일 때는 <code>LawEditor.mount(el, { spellServer: 'http://10.0.0.5:8090' })</code>처럼 넘깁니다.</li>
+        <li>엔진 서버가 꺼져 있으면 입안기는 상태 표시줄에 "엔진 연결 안 됨"을 보이고, <b>내장 검사(법령 표기)만으로 계속 동작</b>합니다.</li>
+      </ol>
+
+      <h3 id="embed-api">7-2. 다른 시스템에서 호출(API)</h3>
+      <div class="two">
+        <div>
+          <p><b>요청</b> <span class="tag">POST /check</span></p>
+<pre><code>Content-Type: application/json
+
+{
+  "text": "몇일 뒤에 보고서를 작셩하엿다.",
+  "options": { "spacing": true }   // 생략 가능
+}</code></pre>
+        </div>
+        <div>
+          <p><b>응답</b></p>
+<pre><code>{
+  "errors": [
+    { "start": 0, "end": 2, "original": "몇일",
+      "suggestions": ["며칠"],
+      "message": "\"몇 일\"이 아니라 \"며칠\"이 표준어입니다.",
+      "category": "맞춤법", "level": "error" },
+    { "start": 11, "end": 16, "original": "작셩하엿다",
+      "suggestions": ["작성하였다"], "category": "맞춤법" }
+  ],
+  "took": 3
+}</code></pre>
+        </div>
+      </div>
+      <table>
+        <tr><th style="width:22%">항목</th><th>뜻</th></tr>
+        <tr><td><code>start</code>, <code>end</code></td><td>보낸 글에서 틀린 곳의 위치(글자 단위, 자바스크립트·자바 문자열과 같은 기준)</td></tr>
+        <tr><td><code>suggestions</code></td><td>고칠 말. 첫 번째가 가장 그럴듯한 말입니다(빈 배열이면 직접 확인).</td></tr>
+        <tr><td><code>category</code></td><td>맞춤법 · 띄어쓰기 · 문맥 · 외래어 표기 · 사이시옷 · 문장부호</td></tr>
+        <tr><td><code>level</code></td><td><code>error</code>(빨간 줄) · <code>warn</code>(확인 권장, 파란 줄)</td></tr>
+        <tr><td><code>GET /health</code></td><td>엔진 상태·버전 확인(모니터링용)</td></tr>
+      </table>
+      <div class="two">
+        <div>
+          <p><b>브라우저·Node.js</b></p>
+<pre><code>const res = await fetch('http://10.0.0.5:8090/check', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ text }),
+});
+const { errors } = await res.json();</code></pre>
+        </div>
+        <div>
+          <p><b>Java(규정관리 시스템 등)</b></p>
+<pre><code>HttpClient client = HttpClient.newHttpClient();
+HttpRequest req = HttpRequest.newBuilder()
+  .uri(URI.create("http://10.0.0.5:8090/check"))
+  .header("Content-Type", "application/json; charset=utf-8")
+  .POST(HttpRequest.BodyPublishers.ofString(
+      "{\"text\":" + toJsonString(text) + "}",
+      StandardCharsets.UTF_8))
+  .build();
+String json = client.send(req,
+  HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8)).body();</code></pre>
+        </div>
+      </div>
+      <p class="muted">문서가 길어도 한 번에 보내면 됩니다(기본 20만 자까지). 처음 보는 낱말이 아주 많아 정해진 시간을 넘기면 응답에 <code>"partial": true</code>가 붙고, 다음 요청 때 나머지를 이어서 검사합니다.</p>
+
+      <h3 id="embed-lib">7-3. 라이브러리로 직접 쓰기(Node.js)</h3>
+<pre><code>import { createEngine } from 'nara-hanspell-engine';
+const engine = await createEngine();          // 약 3초, 한 번만
+const { errors } = engine.check('할수있다');  // 같은 프로세스 안에서 바로 호출</code></pre>
+      <p class="muted">Node.js 서버를 이미 운영하는 시스템이라면 HTTP를 거치지 않고 엔진을 직접 불러 쓸 수 있습니다. 메모리를 약 0.9GB 쓰므로 프로세스마다 하나만 만드세요.</p>
+
+      <h3 id="embed-deploy">7-4. 폐쇄망 설치</h3>
+      <figure>
+        <svg viewBox="0 0 1000 170" role="img" aria-label="폐쇄망 설치 순서">
+          <defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#566070"/></marker></defs>
+          <g font-size="14" text-anchor="middle">
+            <rect x="10" y="30" width="220" height="110" rx="10" fill="#e8eef8" stroke="#1d5bb8"/>
+            <text x="120" y="66" font-weight="700">인터넷 되는 PC</text>
+            <text x="120" y="92" font-size="12.5">npm run pack:offline</text>
+            <text x="120" y="112" font-size="12.5">-- --with-node</text>
+            <path d="M230 85 L280 85" stroke="#566070" stroke-width="2" marker-end="url(#a5)"/>
+            <rect x="285" y="30" width="200" height="110" rx="10" fill="#fdf1dd" stroke="#9a5800"/>
+            <text x="385" y="66" font-weight="700">zip 파일 하나</text>
+            <text x="385" y="92" font-size="12.5">엔진·모델·사전·node.exe</text>
+            <text x="385" y="112" font-size="12.5">약 130MB</text>
+            <path d="M485 85 L535 85" stroke="#566070" stroke-width="2" marker-end="url(#a5)"/>
+            <rect x="540" y="30" width="200" height="110" rx="10" fill="#eee9fa" stroke="#5b3fa8"/>
+            <text x="640" y="66" font-weight="700">폐쇄망 서버</text>
+            <text x="640" y="92" font-size="12.5">압축 풀고 start.bat</text>
+            <text x="640" y="112" font-size="12.5">설치 프로그램 없음</text>
+            <path d="M740 85 L790 85" stroke="#566070" stroke-width="2" marker-end="url(#a5)"/>
+            <rect x="795" y="30" width="195" height="110" rx="10" fill="#e3f3ea" stroke="#11733e"/>
+            <text x="892" y="66" font-weight="700">각 시스템 연결</text>
+            <text x="892" y="92" font-size="12.5">http://서버:8090</text>
+            <text x="892" y="112" font-size="12.5">시험 화면으로 확인</text>
+          </g>
+        </svg>
+        <figcaption>그림 6. 묶음 하나를 옮겨 압축만 풀면 됩니다.</figcaption>
+      </figure>
+      <table>
+        <tr><th style="width:26%">항목</th><th>권장</th></tr>
+        <tr><td>서버</td><td>Windows 또는 Linux, 메모리 2GB 이상(엔진 약 0.9GB), CPU 2코어 이상</td></tr>
+        <tr><td>설정</td><td><code>PORT</code>(기본 8090), <code>HOST</code>(기본 0.0.0.0), <code>ALLOW_ORIGINS</code>(호출을 허용할 화면 주소)</td></tr>
+        <tr><td>사전 고치기</td><td><code>dict/</code> 폴더의 파일을 메모장으로 고친 뒤 서버를 다시 시작</td></tr>
+        <tr><td>업데이트</td><td>새 묶음으로 폴더를 바꾸되 <code>dict/</code>의 기관 사전은 남겨 둠</td></tr>
+      </table>
+
+      <h3 id="embed-security">7-5. 보안</h3>
+      <ul>
+        <li>엔진은 외부 인터넷으로 어떤 요청도 보내지 않습니다. 모델·사전은 모두 설치 폴더 안에 있습니다.</li>
+        <li>검사한 문서 내용은 저장하거나 기록하지 않습니다(같은 줄의 결과만 메모리에 잠시 기억).</li>
+        <li><code>ALLOW_ORIGINS</code>로 엔진을 부를 수 있는 화면 주소를 제한할 수 있습니다. 단일 파일 입안기(file://)를 쓰면 <code>null</code>을 포함해야 합니다.</li>
+        <li class="muted">상용 제품으로 내기 전에 접근 토큰, 요청 수 제한, Windows 서비스 등록(자동 재시작)을 추가할 예정입니다.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+<script>
+// 최신 리포트 숫자 채우기
+fetch('reports').then((r) => r.json()).then((idx) => {
+  const last = idx[idx.length - 1];
+  if (!last) return;
+  const pct = (v) => (v == null ? '-' : `${(v * 100).toFixed(1)}%`);
+  const set = (k, v) => { const el = document.querySelector(`[data-k="${k}"]`); if (el) el.textContent = v; };
+  set('recall', pct(last.sealed?.recall));
+  set('first', pct(last.sealed?.firstCorrect));
+  set('precision', pct(last.sealed?.precision));
+  set('law', last.law ? last.law.per10k.toFixed(2) : '-');
+  set('speed', `${(last.speed.charsPerSecCold / 1000).toFixed(0)}k자/초`);
+  document.getElementById('kpiNote').textContent = `가장 최근 리포트 "${last.title}"(${new Date(last.createdAt).toLocaleString('ko-KR')})의 봉인 평가 기준 수치입니다.`;
+}).catch(() => {});
+</script>
+</body>
+</html>
