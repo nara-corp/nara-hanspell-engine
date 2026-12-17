@@ -46,6 +46,36 @@
   .miss { font-size: 13px; line-height: 1.7; } .miss div { border-bottom: 1px dashed var(--line); padding: 3px 0; }
   details summary { cursor: pointer; color: var(--accent); margin: 8px 0; }
   svg text { font-family: "Malgun Gothic", sans-serif; }
+  /* 한눈에 보기 */
+  .plain h2 { font-size: 22px; }
+  .plain .sub { color: var(--muted); margin: 0 0 18px; }
+  .meter { display: grid; grid-template-columns: 210px 1fr; gap: 6px 18px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .meter:last-of-type { border-bottom: 0; }
+  .meter .q { font-weight: 700; font-size: 16px; }
+  .meter .q small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+  .meter .say { font-size: 19px; line-height: 1.5; }
+  .meter .say b { font-size: 24px; color: var(--accent); }
+  .meter .say .was { font-size: 14px; color: var(--muted); }
+  .track { position: relative; height: 16px; background: #e6ebf2; border-radius: 8px; margin-top: 8px; overflow: visible; }
+  .track .old { position: absolute; left: 0; top: 0; height: 16px; background: #b9c3d1; border-radius: 8px; }
+  .track .now { position: absolute; left: 0; top: 4px; height: 8px; background: var(--accent); border-radius: 4px; }
+  .track .now.good { background: #11733e; }
+  .track .goal { position: absolute; top: -5px; width: 2px; height: 26px; background: #c4161c; }
+  .legend { font-size: 12.5px; color: var(--muted); margin-top: 4px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 18px; height: 8px; border-radius: 4px; vertical-align: middle; margin-right: 4px; }
+  .verdict { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 12px; margin-left: 8px; vertical-align: middle; }
+  .v-good { background: #e3f3ea; color: #11733e; } .v-mid { background: #fdf1dd; color: #9a5800; } .v-low { background: #fde6e6; color: #c4161c; }
+  .lists { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 10px; }
+  .lists > div { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .lists h4 { margin: 0 0 6px; font-size: 15px; }
+  .lists ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.8; }
+  .timeline { list-style: none; padding: 0; margin: 8px 0 0; }
+  .timeline li { padding: 10px 0 10px 22px; border-left: 3px solid var(--soft); position: relative; margin-left: 6px; }
+  .timeline li::before { content: ""; position: absolute; left: -8px; top: 15px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); }
+  .timeline .t { font-weight: 700; } .timeline .d { font-size: 14px; color: var(--muted); }
+  .timeline .g { font-size: 14.5px; }
+  details.dev > summary { font-size: 15px; font-weight: 700; color: var(--accent); cursor: pointer; padding: 12px 0; }
+  @media (max-width: 860px) { .meter { grid-template-columns: 1fr; } .lists { grid-template-columns: 1fr; } }
   @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -54,6 +84,7 @@
   <b>nara-hanspell-engine</b>
   <button class="tab" data-tab="try" aria-selected="true">시험하기</button>
   <button class="tab" data-tab="report" aria-selected="false">테스트·성능 리포트</button>
+  <a class="tab" href="dict" style="display:flex;align-items:center;text-decoration:none">사용자 사전</a>
   <a class="tab" href="guide" style="display:flex;align-items:center;text-decoration:none">엔진 설명</a>
   <span class="st" id="st">확인 중…</span>
 </header>
@@ -69,7 +100,19 @@
     <aside class="paper"><h3 style="margin-top:0">검사 결과</h3><ul class="res" id="list"></ul></aside>
   </section>
   <section id="report" hidden>
-    <div class="paper">
+    <div class="paper plain">
+      <h2>한눈에 보기 — 지금 맞춤법 엔진은 어느 정도인가요?</h2>
+      <p class="sub" id="plainSub">미리 준비해 둔 시험 문장(엔진을 고칠 때 보지 않는 문장)으로 매번 똑같이 시험한 결과입니다.</p>
+      <div id="meters"></div>
+      <div class="legend"><span><i style="background:#b9c3d1"></i>처음(작업 시작 전)</span><span><i style="background:#1d5bb8"></i>지금</span><span><i style="background:#c4161c;width:2px;height:14px"></i>목표(상용 제품 수준으로 정한 값)</span></div>
+      <h3>무엇을 잘하고 무엇이 아직 약한가요?</h3>
+      <div class="lists" id="lists"></div>
+      <h3>지금까지 한 작업</h3>
+      <ul class="timeline" id="timeline"></ul>
+    </div>
+    <details class="dev paper" style="margin-top:16px">
+      <summary>자세히 보기(개발자용 수치·표)</summary>
+    <div>
       <h2>테스트·성능 리포트</h2>
       <div class="note">작업할 때마다 <code>npm run report -- "작업 제목" "바뀐 점…"</code>으로 자동 측정한 기록입니다.
         <b>봉인 평가</b>는 개선 작업을 시작하기 전에 써 둔 문장 묶음으로, 문장별 결과를 보고 엔진을 고치지 않으므로 실제 성능에 가장 가깝습니다.
@@ -80,7 +123,8 @@
       <h3>작업별 기록 <span class="m">행을 누르면 자세히 볼 수 있습니다</span></h3>
       <div style="overflow-x:auto"><table id="hist"></table></div>
     </div>
-    <div class="paper" id="detail" style="margin-top:16px"></div>
+    <div id="detail" style="margin-top:16px;border-top:1px solid var(--line);padding-top:16px"></div>
+    </details>
   </section>
 </main>
 <script>
@@ -89,8 +133,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const pct = (v, d = 1) => (v == null ? '-' : `${(v * 100).toFixed(d)}%`);
 const when = (iso) => new Date(iso).toLocaleString('ko-KR', { year: '2-digit', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
 
-document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+document.querySelectorAll('button.tab').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('button.tab').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
   $('try').hidden = b.dataset.tab !== 'try';
   $('report').hidden = b.dataset.tab !== 'report';
   if (b.dataset.tab === 'report') loadReports();
@@ -133,10 +177,82 @@ async function loadReports() {
     ['테스트', `${last.tests.passed}/${last.tests.passed + last.tests.failed}`, last.tests.failed ? '<span class="down">실패 있음</span>' : '<span class="up">모두 통과</span>'],
   ].map(([k, v, d]) => `<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
   drawChart();
+  renderPlain(index[0], last);
   $('hist').innerHTML = `<thead><tr><th class="l">작업</th><th>날짜</th><th>버전</th><th>테스트</th><th>봉인 잡음</th><th>첫 제안</th><th>정밀도</th><th>오탐 문장</th><th>범위(94)</th><th>법령 오탐/1만자</th><th>속도(자/초)</th><th>준비</th><th>메모리</th></tr></thead><tbody>${
     index.map((r, i) => `<tr class="click" data-i="${i}"><td class="l">${esc(r.title)}</td><td>${when(r.createdAt)}</td><td>${esc(r.version)}</td><td>${r.tests.passed}/${r.tests.passed + r.tests.failed}</td><td>${pct(r.sealed?.recall)}</td><td>${pct(r.sealed?.firstCorrect)}</td><td>${pct(r.sealed?.precision)}</td><td>${r.sealed?.cleanWithFalse}/${r.sealed?.cleanSentences}</td><td>${pct(r.coverage?.recall)}</td><td>${r.law ? r.law.per10k.toFixed(2) : '-'}</td><td>${r.speed.charsPerSecCold.toLocaleString()}</td><td>${(r.speed.loadMs / 1000).toFixed(1)}초</td><td>${r.speed.rssMB}MB</td></tr>`).reverse().join('')}</tbody>`;
   $('hist').querySelectorAll('tr.click').forEach((tr) => tr.addEventListener('click', () => showDetail(+tr.dataset.i)));
   showDetail(index.length - 1);
+}
+
+// 목표: 상용 제품 수준을 목표로 정한 값
+const GOAL = { recall: 0.95, firstCorrect: 0.9, cleanFalse: 0.02, lawPer10k: 1.0 };
+const CAT_NAME = (c) => c.replace(/^\d\d\s*/, '');
+const num = (v) => Math.round(v);
+
+async function renderPlain(first, last) {
+  const f = first.sealed || {}, l = last.sealed || {};
+  const fClean = f.cleanSentences ? f.cleanWithFalse / f.cleanSentences : null;
+  const lClean = l.cleanSentences ? l.cleanWithFalse / l.cleanSentences : null;
+  const docKB = last.speed.docChars || Math.round(last.speed.charsPerSecCold * last.speed.coldMs / 1000);
+  const pages = Math.round(docKB / 2000); // A4 1쪽 ≈ 2,000자
+  const secs = last.speed.coldMs / 1000;
+  const verdict = (ok, mid) => (ok ? '<span class="verdict v-good">목표 달성</span>' : mid ? '<span class="verdict v-mid">목표에 가까움</span>' : '<span class="verdict v-low">더 개선 필요</span>');
+  const bar = (old, now, goal, higherIsBetter = true) => {
+    const w = (v) => Math.max(0, Math.min(100, v * 100));
+    const good = higherIsBetter ? now >= goal : now <= goal;
+    return `<div class="track"><div class="old" style="width:${w(old)}%"></div><div class="now ${good ? 'good' : ''}" style="width:${w(now)}%"></div><div class="goal" style="left:${w(goal)}%"></div></div>`;
+  };
+  const rows = [
+    { q: '틀린 곳을 찾아내나요?', sub: '틀린 곳 100개 기준',
+      say: `<b>${num(l.recall * 100)}개</b>를 찾아냅니다. <span class="was">(처음 ${num(f.recall * 100)}개)</span>`,
+      v: verdict(l.recall >= GOAL.recall, l.recall >= GOAL.recall - 0.05), b: bar(f.recall, l.recall, GOAL.recall) },
+    { q: '고칠 말이 맞나요?', sub: '틀린 곳 100개 기준',
+      say: `<b>${num(l.firstCorrect * 100)}개</b>는 첫 번째로 보여 준 말을 누르면 바로 바르게 고쳐집니다. <span class="was">(처음 ${num(f.firstCorrect * 100)}개)</span>`,
+      v: verdict(l.firstCorrect >= GOAL.firstCorrect, l.firstCorrect >= GOAL.firstCorrect - 0.07), b: bar(f.firstCorrect, l.firstCorrect, GOAL.firstCorrect) },
+    { q: '맞는 문장에 빨간 줄이 가나요?', sub: '틀린 곳 없는 문장 100개 기준',
+      say: `<b>${(lClean * 100).toFixed(0)}문장</b>에만 잘못 빨간 줄이 갑니다. <span class="was">(처음 ${(fClean * 100).toFixed(0)}문장)</span>`,
+      v: verdict(lClean <= GOAL.cleanFalse, lClean <= GOAL.cleanFalse * 2), b: bar(fClean * 3, lClean * 3, GOAL.cleanFalse * 3, false) },
+    { q: '법령 문서에서 엉뚱한 지적을 하나요?', sub: '실제 법령 원문, A4 1쪽(약 2,000자)마다',
+      say: last.law ? `<b>${(last.law.per10k / 5).toFixed(1)}번</b> 정도 확인이 필요한 지적이 나옵니다. <span class="was">(처음 측정 때는 13번 정도)</span>` : '측정 전',
+      v: last.law ? verdict(last.law.per10k <= GOAL.lawPer10k, last.law.per10k <= GOAL.lawPer10k * 2) : '', b: last.law ? bar(1, Math.min(1, last.law.per10k / 15), GOAL.lawPer10k / 15, false) : '' },
+    { q: '얼마나 빠른가요?', sub: '처음 검사하는 문서 기준',
+      say: `A4 <b>${pages}쪽</b> 분량을 <b>${secs < 1 ? secs.toFixed(1) : secs.toFixed(1)}초</b>에 검사합니다. 글을 고치면 고친 줄만 다시 검사해 바로(0.01초 안에) 반영됩니다.`,
+      v: verdict(secs <= 1, secs <= 3), b: '' },
+  ];
+  $('meters').innerHTML = rows.map((r) => `<div class="meter"><div class="q">${r.q}<small>${r.sub}</small></div><div><div class="say">${r.say} ${r.v}</div>${r.b}</div></div>`).join('');
+  $('plainSub').textContent = `미리 준비해 둔 시험 문장(엔진을 고칠 때 보지 않는 문장)으로 매번 똑같이 시험한 결과입니다. 마지막 시험: ${when(last.createdAt)}`;
+
+  // 잘하는 것 / 보통 / 약한 것 (봉인 평가 + 범위 평가 범주 합산)
+  const r = await (await fetch(`reports/${last.id}`)).json();
+  const agg = {};
+  for (const set of ['sealed', 'coverage']) for (const [c, v] of Object.entries(r.sets[set]?.byCat || {})) {
+    if (!v.expected) continue;
+    const k = CAT_NAME(c);
+    (agg[k] ||= { e: 0, f: 0 }); agg[k].e += v.expected; agg[k].f += v.found;
+  }
+  const good = [], mid = [], weak = [];
+  for (const [k, v] of Object.entries(agg)) { const rate = v.f / v.e; (rate >= 0.9 ? good : rate >= 0.7 ? mid : weak).push(`${k} <span class="m">(${num(rate * 100)}%)</span>`); }
+  $('lists').innerHTML = `<div><h4 style="color:#11733e">잘 잡습니다</h4><ul>${good.map((x) => `<li>${x}</li>`).join('') || '<li>-</li>'}</ul></div>
+    <div><h4 style="color:#9a5800">대체로 잡습니다</h4><ul>${mid.map((x) => `<li>${x}</li>`).join('') || '<li>-</li>'}</ul></div>
+    <div><h4 style="color:#c4161c">아직 약합니다</h4><ul>${weak.map((x) => `<li>${x}</li>`).join('') || '<li>없음</li>'}</ul></div>`;
+
+  // 작업 기록(쉬운 말)
+  $('timeline').innerHTML = index.map((x, i) => {
+    const p = index[i - 1];
+    const parts = [];
+    if (p?.sealed && x.sealed) {
+      const d1 = num(x.sealed.recall * 100) - num(p.sealed.recall * 100);
+      const d2 = num(x.sealed.firstCorrect * 100) - num(p.sealed.firstCorrect * 100);
+      const d3 = x.sealed.cleanWithFalse - p.sealed.cleanWithFalse;
+      if (d1) parts.push(`찾아내는 틀린 곳 ${d1 > 0 ? `${d1}개 늘어남` : `${-d1}개 줄어듦`}`);
+      if (d2) parts.push(`바로 고쳐지는 곳 ${d2 > 0 ? `${d2}개 늘어남` : `${-d2}개 줄어듦`}`);
+      if (d3) parts.push(`잘못 빨간 줄 ${d3 < 0 ? `${-d3}문장 줄어듦` : `${d3}문장 늘어남`}`);
+      const sp = x.speed.charsPerSecCold / p.speed.charsPerSecCold;
+      if (sp >= 1.3) parts.push(`속도 ${sp.toFixed(1)}배 빨라짐`);
+      if (!parts.length) parts.push('정확도는 그대로');
+    } else parts.push('출발점(처음 측정)');
+    return `<li><div class="t">${i + 1}. ${esc(x.title)}</div><div class="d">${when(x.createdAt)}</div><div class="g">${parts.join(' · ')}</div></li>`;
+  }).reverse().join('');
 }
 
 function drawChart() {

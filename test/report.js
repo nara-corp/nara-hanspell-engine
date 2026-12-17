@@ -89,6 +89,6 @@ const idxFile = path.join(OUT, 'index.json');
 const idx = fs.existsSync(idxFile) ? JSON.parse(fs.readFileSync(idxFile, 'utf8')) : [];
 const summary = (s) => s && { recall: s.total.recall, firstCorrect: s.total.firstCorrect, precision: s.total.precision, cleanWithFalse: s.total.cleanWithFalse, cleanSentences: s.total.cleanSentences };
 idx.push({ id, title, version: VERSION, createdAt: report.createdAt, commit: report.commit, tests: { passed: tests.passed, failed: tests.failed },
-  sealed: summary(sets.sealed), coverage: summary(sets.coverage), law: { per10k: law.per10k, flags: law.flags, chars: law.chars }, speed: { coldMs: speed.coldMs, charsPerSecCold: speed.charsPerSecCold, sentenceP95Ms: speed.sentenceP95Ms, loadMs, rssMB: speed.rssMB } });
+  sealed: summary(sets.sealed), coverage: summary(sets.coverage), law: { per10k: law.per10k, flags: law.flags, chars: law.chars }, speed: { coldMs: speed.coldMs, docChars: speed.docChars, charsPerSecCold: speed.charsPerSecCold, sentenceP95Ms: speed.sentenceP95Ms, loadMs, rssMB: speed.rssMB } });
 fs.writeFileSync(idxFile, JSON.stringify(idx, null, 2));
 console.log(`리포트 저장: reports/${id}.json  (테스트 ${tests.passed}개 통과, ${tests.failed}개 실패)`);

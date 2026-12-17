@@ -28,6 +28,18 @@ export function joinIssues(line, { spell, splitOk, kiwi }) {
     const t = kiwi.analyze(w).tokens[0];
     return !!t && /^(VV|VX|XSV|XSA|VA)/.test(t.tag) && /^(하|되|시키)$/.test(t.str);
   };
+  let lineToks = null;
+  const numeralInContext = (a, numLen) => {
+    lineToks ||= kiwi.analyze(line).tokens;
+    const t1 = lineToks.find((t) => t.position === a.start);
+    const t2 = lineToks.find((t) => t.position === a.start + numLen);
+    return !!t1 && !!t2 && /^(MM|NR)$/.test(t1.tag) && t1.length === numLen && /^(NNB|NNG)$/.test(t2.tag);
+  };
+  const commonNounEnd = (w) => {
+    const toks = kiwi.analyze(w).tokens;
+    const last = toks[toks.length - 1];
+    return !!last && /^(NNG|NNP|XSN)$/.test(last.tag);
+  };
   for (let k = 0; k < ws.length; k++) {
     const a = ws[k], b = ws[k + 1];
     const hangul = (w) => /^[가-힣]+$/.test(w.word);
@@ -40,7 +52,7 @@ export function joinIssues(line, { spell, splitOk, kiwi }) {
         k++; continue;
       }
       // 1) 명사 + 하다/되다
-      if (VERBAL.test(b.word) && a.word.length >= 2 && !NOT_VERBAL_NOUN.has(a.word) && isVerbForm(b.word) && spell(a.word) && nounEnd(a.word) && (spell(joined) || splitOk(joined))) {
+      if (VERBAL.test(b.word) && a.word.length >= 2 && !NOT_VERBAL_NOUN.has(a.word) && isVerbForm(b.word) && spell(a.word) && commonNounEnd(a.word) && (spell(joined) || splitOk(joined))) {
         out.push({ start: a.start, end: b.end, original: line.slice(a.start, b.end), suggestions: [joined], message: '명사에 붙은 "하다·되다·시키다"는 붙여 씁니다.', category: '띄어쓰기', rule: 'noun-verb-join', level: 'error' });
         k++; continue;
       }
@@ -50,10 +62,10 @@ export function joinIssues(line, { spell, splitOk, kiwi }) {
         k++; continue;
       }
     }
-    // 3) 수 + 단위
+    // 3) 수 + 단위: 문장 안에서 Kiwi가 "수 관형사/수사 + 단위"로 읽을 때만(한대=寒帶, 세대=世代 같은 낱말 제외)
     if (hangul(a)) {
       const m = a.word.match(NUM_UNIT);
-      if (m && !spell(m[1] + m[2]) && !spell(a.word)) {
+      if (m && numeralInContext(a, m[1].length)) {
         const fixed = `${m[1]} ${m[2]}${m[3]}`;
         out.push({ start: a.start, end: a.end, original: a.word, suggestions: [fixed], message: '수를 나타내는 말과 단위는 띄어 씁니다(한 개, 두 시간).', category: '띄어쓰기', rule: 'num-unit', level: 'error' });
       }

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nara-hanspell-engine 사용자 사전</title>
+<style>
+  :root { --bg: #eef1f5; --paper: #fff; --text: #1a1f27; --muted: #566070; --line: #d5dae2; --brand: #1d3f73; --accent: #1d5bb8; --soft: #e8eef8; --ok: #11733e; --okSoft: #e3f3ea; --err: #c4161c; --errSoft: #fde6e6; --warn: #9a5800; --warnSoft: #fdf1dd; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif; background: var(--bg); color: var(--text); font-size: 15.5px; line-height: 1.6; }
+  header { background: var(--brand); color: #fff; padding: 0 20px; display: flex; gap: 6px; align-items: stretch; flex-wrap: wrap; }
+  header b { font-size: 17px; padding: 13px 16px 13px 0; }
+  header a.tab { color: #cfdcf0; text-decoration: none; padding: 13px 16px 0; border-bottom: 3px solid transparent; }
+  header a.tab[aria-current="page"] { color: #fff; border-bottom-color: #fff; font-weight: 700; }
+  main { max-width: 1180px; margin: 20px auto 60px; padding: 0 16px; }
+  .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-bottom: 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 0 0 12px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  label.f { display: block; font-size: 14px; color: var(--muted); margin: 10px 0 4px; }
+  input[type=text], input[type=search], input[type=password], select, textarea { font: inherit; border: 1px solid #b9c3d1; border-radius: 6px; padding: 0 10px; height: 40px; width: 100%; background: #fff; color: var(--text); }
+  textarea { height: 130px; padding: 8px 10px; resize: vertical; font-family: Consolas, "D2Coding", "Malgun Gothic", monospace; font-size: 14px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .row > * { flex: 0 0 auto; }
+  .row .grow { flex: 1 1 200px; }
+  button.btn { font: inherit; height: 40px; padding: 0 16px; border-radius: 6px; border: 1px solid #b9c3d1; background: #fff; cursor: pointer; white-space: nowrap; }
+  button.btn:hover { background: var(--soft); }
+  button.primary { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
+  button.primary:hover { background: #26508f; }
+  button.danger { color: var(--err); border-color: #e9b4b6; height: 32px; padding: 0 10px; font-size: 14px; }
+  button.danger:hover { background: var(--errSoft); }
+  .msg { margin-top: 10px; font-size: 14.5px; min-height: 22px; }
+  .msg.ok { color: var(--ok); } .msg.err { color: var(--err); }
+  .lookup { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: none; }
+  .lookup.show { display: block; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+  .chip { font-size: 13px; padding: 2px 10px; border-radius: 12px; background: #eef1f5; color: var(--muted); }
+  .chip.on { background: var(--okSoft); color: var(--ok); font-weight: 700; }
+  .verdict { font-size: 16px; font-weight: 700; }
+  .verdict.ok { color: var(--ok); } .verdict.no { color: var(--err); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: middle; }
+  th { background: var(--soft); color: #33405a; font-weight: 700; position: sticky; top: 0; }
+  td.w { font-weight: 700; font-size: 15.5px; }
+  .type { display: inline-block; font-size: 12.5px; padding: 1px 9px; border-radius: 10px; background: var(--soft); color: var(--accent); white-space: nowrap; }
+  .type.base { background: #f0f0f0; color: var(--muted); }
+  .tablewrap { max-height: 560px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 12px; }
+  .count { font-size: 14px; color: var(--muted); margin-left: auto; }
+  .help { background: var(--warnSoft); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 4px; font-size: 14.5px; margin-top: 10px; }
+  .empty { text-align: center; color: var(--muted); padding: 30px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <b>nara-hanspell-engine</b>
+  <a class="tab" href="./">시험하기</a>
+  <a class="tab" href="./#report">테스트·성능 리포트</a>
+  <a class="tab" href="dict" aria-current="page">사용자 사전</a>
+  <a class="tab" href="guide">엔진 설명</a>
+</header>
+<main>
+  <div class="paper">
+    <h1>사용자 사전 — 검사에서 제외할 낱말</h1>
+    <p class="muted">맞는 말인데 틀렸다고 나오는 법률 용어, 기관명, 신조어, 고유명사 등을 등록하면 그 낱말(조사·어미가 붙은 꼴 포함)에는 빨간 줄이 가지 않습니다. 등록과 삭제는 <b>서버를 다시 시작하지 않아도 바로</b> 모든 시스템(입안기 등)에 반영되며, <code>dict/custom-words.tsv</code> 파일에 저장됩니다.</p>
+    <div class="row" id="tokenRow" hidden style="margin-top:10px">
+      <span class="muted">관리자 토큰</span>
+      <input class="grow" type="password" id="token" placeholder="등록·삭제에 필요한 관리자 토큰" style="max-width:320px">
+      <span class="muted">이 서버는 등록·삭제에 관리자 토큰이 필요합니다.</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="paper">
+      <h2>새 낱말 등록</h2>
+      <form id="addForm" autocomplete="off">
+        <label class="f" for="w">낱말 <span class="muted">(띄어쓰기 없이 한 낱말, 예: 청문, 위임전결, 나라인포테크)</span></label>
+        <input type="text" id="w" maxlength="40" required>
+        <div class="row" style="margin-top:2px">
+          <div class="grow"><label class="f" for="type">종류</label><select id="type"></select></div>
+          <div class="grow" style="flex-basis:260px"><label class="f" for="memo">메모 <span class="muted">(근거·출처, 선택)</span></label><input type="text" id="memo" maxlength="200" placeholder="예: 행정절차법 제22조"></div>
+        </div>
+        <div class="row" style="margin-top:14px"><button class="btn primary" type="submit">등록</button><button class="btn" type="button" id="checkFirst">등록 전에 엔진 판정 보기</button></div>
+        <div class="msg" id="addMsg" role="status"></div>
+      </form>
+      <details style="margin-top:14px">
+        <summary style="cursor:pointer;color:var(--accent);font-weight:700">여러 개 한꺼번에 등록</summary>
+        <p class="muted" style="margin:8px 0">한 줄에 하나씩, <b>낱말, 종류, 메모</b> 순서로 쉼표나 탭으로 구분합니다. 종류·메모는 생략할 수 있습니다.</p>
+        <textarea id="bulk" placeholder="청문, 법률용어, 행정절차법&#10;위임전결, 행정용어&#10;나라인포테크, 기관명"></textarea>
+        <div class="row" style="margin-top:8px"><select id="bulkType" style="width:auto"></select><span class="muted">종류를 적지 않은 줄에 쓸 종류</span><button class="btn primary" type="button" id="bulkBtn">한꺼번에 등록</button></div>
+        <div class="msg" id="bulkMsg" role="status"></div>
+      </details>
+    </section>
+
+    <section class="paper">
+      <h2>낱말 조회 — 엔진은 이 낱말을 어떻게 보나요?</h2>
+      <form id="lookForm" class="row" autocomplete="off">
+        <input class="grow" type="search" id="lw" placeholder="낱말 입력 (예: 획정, 메세지)">
+        <button class="btn primary" type="submit">조회</button>
+      </form>
+      <div class="lookup" id="lookup" aria-live="polite"></div>
+      <div class="help">
+        <b>언제 등록하나요?</b> 조회했을 때 "빨간 줄이 갑니다"로 나오는데 맞는 말이면 등록하세요. 틀린 말을 등록하면 그 말은 검사되지 않으니 주의하세요.
+      </div>
+    </section>
+  </div>
+
+  <section class="paper">
+    <div class="row">
+      <h2 style="margin:0">등록된 낱말</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <input class="grow" type="search" id="q" placeholder="낱말이나 메모로 찾기">
+      <select id="ftype" style="width:auto"><option value="">모든 종류</option></select>
+      <label class="muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="withBase" checked> 기본 사전도 보기</label>
+      <button class="btn" type="button" id="export">파일로 내려받기</button>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th style="width:24%">낱말</th><th style="width:13%">종류</th><th>메모</th><th style="width:12%">등록일</th><th style="width:9%"></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = { get(k) { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* 저장 불가 */ } } };
+let TYPES = [];
+
+function headers() {
+  const h = { 'Content-Type': 'application/json' };
+  const t = $('token').value.trim();
+  if (t) h['X-Admin-Token'] = t;
+  return h;
+}
+function say(el, text, ok) { el.textContent = text; el.className = `msg ${ok ? 'ok' : 'err'}`; }
+
+async function init() {
+  const info = await (await fetch('dict/info')).json();
+  TYPES = info.types;
+  const opts = TYPES.map((t) => `<option>${esc(t)}</option>`).join('');
+  $('type').innerHTML = opts; $('bulkType').innerHTML = opts;
+  $('type').value = '법률용어'; $('bulkType').value = '법률용어';
+  $('ftype').innerHTML = `<option value="">모든 종류</option>${opts}<option>기본 사전</option>`;
+  if (info.needsToken) { $('tokenRow').hidden = false; $('token').value = store.get('hanspell:token'); }
+  $('token').addEventListener('change', () => store.set('hanspell:token', $('token').value.trim()));
+  await load();
+}
+
+let timer;
+async function load() {
+  const p = new URLSearchParams({ q: $('q').value, type: $('ftype').value, base: $('withBase').checked ? '1' : '0', limit: '2000' });
+  const r = await (await fetch(`dict/words?${p}`)).json();
+  $('count').textContent = `${r.total.toLocaleString()}개${r.total > r.items.length ? ` 중 ${r.items.length.toLocaleString()}개 표시` : ''}`;
+  $('rows').innerHTML = r.items.length ? r.items.map((x) => `<tr>
+      <td class="w">${esc(x.word)}</td>
+      <td><span class="type ${x.readonly ? 'base' : ''}">${esc(x.type)}</span></td>
+      <td>${esc(x.memo)}</td>
+      <td class="muted">${esc(x.date)}</td>
+      <td>${x.readonly ? '' : `<button class="btn danger" data-del="${esc(x.word)}">삭제</button>`}</td>
+    </tr>`).join('') : '<tr><td colspan="5" class="empty">조건에 맞는 낱말이 없습니다.</td></tr>';
+}
+$('q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(load, 200); });
+$('ftype').addEventListener('change', load);
+$('withBase').addEventListener('change', load);
+$('export').addEventListener('click', () => { location.href = 'dict/export'; });
+
+$('rows').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-del]');
+  if (!b) return;
+  const w = b.dataset.del;
+  if (!confirm(`"${w}"을(를) 사용자 사전에서 삭제할까요?\n삭제하면 이 낱말이 다시 검사됩니다.`)) return;
+  const r = await fetch(`dict/words?word=${encodeURIComponent(w)}`, { method: 'DELETE', headers: headers() });
+  const j = await r.json();
+  say($('addMsg'), r.ok ? `"${w}"을(를) 삭제했습니다.` : j.error, r.ok);
+  load();
+});
+
+$('addForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const word = $('w').value.trim();
+  const r = await fetch('dict/words', { method: 'POST', headers: headers(), body: JSON.stringify({ word, type: $('type').value, memo: $('memo').value }) });
+  const j = await r.json();
+  if (r.ok) {
+    say($('addMsg'), `"${word}"을(를) 등록했습니다. 이제 이 낱말에는 빨간 줄이 가지 않습니다.`, true);
+    $('w').value = ''; $('memo').value = ''; $('w').focus();
+    load();
+  } else say($('addMsg'), j.error, false);
+});
+
+$('bulkBtn').addEventListener('click', async () => {
+  const def = $('bulkType').value;
+  const items = $('bulk').value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => {
+    const [word, type, ...memo] = l.split(/\t|,/).map((s) => s.trim());
+    return { word, type: TYPES.includes(type) ? type : def, memo: (TYPES.includes(type) ? memo : [type, ...memo].filter(Boolean)).join(', ') };
+  });
+  if (!items.length) { say($('bulkMsg'), '등록할 낱말을 입력하세요.', false); return; }
+  const r = await fetch('dict/words', { method: 'POST', headers: headers(), body: JSON.stringify({ items }) });
+  const j = await r.json();
+  if (!r.ok) { say($('bulkMsg'), j.error, false); return; }
+  say($('bulkMsg'), `${j.added.length}개 등록${j.skipped.length ? `, ${j.skipped.length}개 건너뜀(${j.skipped.slice(0, 3).map((x) => `${x.word}: ${x.reason}`).join(' / ')}${j.skipped.length > 3 ? ' …' : ''})` : ''}`, j.added.length > 0);
+  if (j.added.length) $('bulk').value = j.skipped.map((x) => x.word).join('\n');
+  load();
+});
+
+async function lookup(word) {
+  const box = $('lookup');
+  box.className = 'lookup show';
+  box.textContent = '확인 중…';
+  const r = await fetch(`dict/lookup?word=${encodeURIComponent(word)}`);
+  const j = await r.json();
+  if (!r.ok) { box.textContent = j.error; return; }
+  const flagged = j.result.length > 0;
+  const e = j.result[0];
+  box.innerHTML = `
+    <div class="verdict ${flagged ? 'no' : 'ok'}">"${esc(j.word)}" — ${flagged ? '빨간 줄이 갑니다' : '맞는 말로 봅니다(빨간 줄 없음)'}</div>
+    ${flagged ? `<div style="margin-top:4px">엔진 판단: ${esc(e.message)}${e.suggestions?.length ? ` 고칠 말: <b>${e.suggestions.map(esc).join(', ')}</b>` : ''}</div>` : ''}
+    <div class="chips">
+      <span class="chip ${j.userDictionary ? 'on' : ''}">사용자 사전 ${j.userDictionary ? '✓' : '—'}</span>
+      <span class="chip ${j.lawLexicon ? 'on' : ''}">법령 어휘 ${j.lawLexicon ? '✓' : '—'}</span>
+      <span class="chip ${j.baseDictionary ? 'on' : ''}">기본 맞춤법 사전 ${j.baseDictionary ? '✓' : '—'}</span>
+    </div>
+    ${j.entry ? `<div class="muted">등록 정보: ${esc(j.entry.type)}${j.entry.memo ? ` · ${esc(j.entry.memo)}` : ''}${j.entry.date ? ` · ${esc(j.entry.date)}` : ''}</div>` : ''}
+    ${flagged && !j.userDictionary ? `<div class="row" style="margin-top:8px"><button class="btn primary" type="button" id="regNow">맞는 말이면 사용자 사전에 등록</button></div>` : ''}`;
+  const reg = $('regNow');
+  if (reg) reg.addEventListener('click', () => { $('w').value = j.word; $('w').focus(); $('w').scrollIntoView({ block: 'center' }); });
+}
+$('lookForm').addEventListener('submit', (e) => { e.preventDefault(); const w = $('lw').value.trim(); if (w) lookup(w); });
+$('checkFirst').addEventListener('click', () => { const w = $('w').value.trim(); if (!w) return; $('lw').value = w; lookup(w); });
+init();
+</script>
+</body>
+</html>

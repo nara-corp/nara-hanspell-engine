@@ -26,6 +26,11 @@ export function loadDictionaries(dictDir) {
     const [word, tag] = l.split(/\s+/);
     return { word, tag: tag || 'NNG' };
   });
+  // 관리 화면에서 등록하는 검사 제외 낱말(낱말<TAB>종류<TAB>메모<TAB>등록일)
+  for (const l of readLines(path.join(dictDir, 'custom-words.tsv'))) {
+    const word = l.split('	')[0].trim();
+    if (word) userWords.push({ word, tag: 'NNG', custom: true });
+  }
   const ignoreWords = readLines(path.join(dictDir, 'ignore.txt'));
   const tsv = (file, defCat, defMsg) => readLines(path.join(dictDir, file)).map((l) => {
     const [w, right, message, category] = l.split('\t');
@@ -100,12 +105,15 @@ export async function createEngine(opts = {}) {
     loadHunspell({ userWords: dicts.userWords }),
   ]);
   const wc = new WordChecker({ kiwi, hs, userWords: dicts.userWords, ignoreWords: dicts.ignoreWords, maxDistance: opts.maxDistance ?? 2, lexEojeol: dicts.lexEojeol, lexNouns: dicts.lexNouns });
-  const saisiot = saisiotEntries(dicts.saisiot, (w) => hs.spell(w) || dicts.lexEojeol.has(w) || dicts.lexNouns.has(w));
+  // ㅅ이 빠진 꼴이 실제로 다른 낱말인 경우만 제외(회수=回收, 귀속=歸屬). Hunspell은 합성 규칙으로 틀린 꼴도 받아들이므로 기준으로 쓰지 않음
+  const SAISIOT_REAL = new Set(['회수', '귀속', '이몸', '차잔', '해빛', '배길', '코등', ...dicts.userWords.map((w) => w.word)]);
+  const saisiot = saisiotEntries(dicts.saisiot, (w) => SAISIOT_REAL.has(w));
   const dictRule = compileReplaceDict([...dicts.replace, ...saisiot]);
   const userSet = new Set([...dicts.userWords.map((w) => w.word), ...dicts.lexEojeol]);
   const ctx = new ContextChecker(kiwi, { threshold: opts.contextThreshold ?? 1.5 });
   const analyzeCache = new Map();
   const lineCache = new Map();
+  const addedToHs = new Set(); // 실행 중 Hunspell에 추가한 낱말(삭제 때 기본 사전 낱말을 지우지 않도록)
   const loadMs = Date.now() - t0;
 
   function checkLine(line, o) {
@@ -178,5 +186,35 @@ export async function createEngine(opts = {}) {
       return { version: VERSION, loadMs, userWords: dicts.userWords.length, replaceEntries: dicts.replace.length + saisiot.length, lexicon: dicts.lexEojeol.size + dicts.lexNouns.size, kiwi: 'kiwi-nlp 0.26.0', hunspell: 'hunspell-dict-ko 0.6.1' };
     },
     clearCache() { lineCache.clear(); analyzeCache.clear(); wc.cache.clear(); },
+    /** 실행 중에 검사 제외 낱말 추가(서버 재시작 불필요) */
+    addUserWord(word) {
+      if (!word || wc.user.has(word)) return false;
+      wc.user.add(word); userSet.add(word);
+      try { if (!hs.spell(word)) { hs.addWord(word); addedToHs.add(word); } } catch { /* 사전 엔진이 거부해도 wc.user로 처리 */ }
+      wc.spellCache.delete(word);
+      this.clearCache();
+      return true;
+    },
+    /** 실행 중에 검사 제외 낱말 삭제 */
+    removeUserWord(word) {
+      if (!wc.user.has(word)) return false;
+      wc.user.delete(word);
+      if (!dicts.lexEojeol.has(word)) userSet.delete(word);
+      try { if (addedToHs.delete(word)) hs.removeWord(word); } catch { /* 무시 */ }
+      wc.spellCache.clear();
+      this.clearCache();
+      return true;
+    },
+    /** 낱말이 엔진에서 어떻게 처리되는지 조회 */
+    lookup(word) {
+      const w = String(word || '').trim();
+      return {
+        word: w,
+        userDictionary: wc.user.has(w),
+        lawLexicon: dicts.lexEojeol.has(w) || dicts.lexNouns.has(w),
+        baseDictionary: (() => { try { return hs.spell(w); } catch { return false; } })(),
+        result: this.check(w).errors,
+      };
+    },
   };
 }

@@ -99,5 +99,81 @@
       "loadMs": 3005,
       "rssMB": 872
     }
+  },
+  {
+    "id": "20261217-071930",
+    "title": "사용자 사전 관리 + 약한 범주 보강",
+    "version": "0.1.0",
+    "createdAt": "2026-12-17T07:19:30.075Z",
+    "commit": "21ff0d1",
+    "tests": {
+      "passed": 12,
+      "failed": 0
+    },
+    "sealed": {
+      "recall": 0.9545454545454546,
+      "firstCorrect": 0.8939393939393939,
+      "precision": 0.9692307692307692,
+      "cleanWithFalse": 2,
+      "cleanSentences": 72
+    },
+    "coverage": {
+      "recall": 0.9680851063829787,
+      "firstCorrect": 0.8936170212765957,
+      "precision": 1,
+      "cleanWithFalse": 0,
+      "cleanSentences": 30
+    },
+    "law": {
+      "per10k": 1.58,
+      "flags": 19,
+      "chars": 119891
+    },
+    "speed": {
+      "coldMs": 107,
+      "docChars": 21272,
+      "charsPerSecCold": 199480,
+      "sentenceP95Ms": 1.3,
+      "loadMs": 3027,
+      "rssMB": 871
+    }
+  },
+  {
+    "id": "20261217-072100",
+    "title": "블라인드 회귀 수정",
+    "version": "0.1.0",
+    "createdAt": "2026-12-17T07:21:00.973Z",
+    "commit": "21ff0d1",
+    "tests": {
+      "passed": 12,
+      "failed": 0
+    },
+    "sealed": {
+      "recall": 0.9545454545454546,
+      "firstCorrect": 0.8939393939393939,
+      "precision": 0.9692307692307692,
+      "cleanWithFalse": 2,
+      "cleanSentences": 72
+    },
+    "coverage": {
+      "recall": 0.9680851063829787,
+      "firstCorrect": 0.8936170212765957,
+      "precision": 1,
+      "cleanWithFalse": 0,
+      "cleanSentences": 30
+    },
+    "law": {
+      "per10k": 1.58,
+      "flags": 19,
+      "chars": 119891
+    },
+    "speed": {
+      "coldMs": 118,
+      "docChars": 21272,
+      "charsPerSecCold": 180550,
+      "sentenceP95Ms": 1.4,
+      "loadMs": 3735,
+      "rssMB": 872
+    }
   }
 ]

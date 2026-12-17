@@ -70,6 +70,15 @@ if (!hasModel) {
     const e = engine.check(t).errors.find((x) => x.original === '몇일');
     assert.equal(t.slice(e.start, e.end), '몇일');
   });
+  await test('사용자 사전: 실행 중 등록·삭제가 바로 반영(조사 붙은 꼴 포함)', () => {
+    const t = '상사의 갑질을 신고했다.';
+    assert.ok(engine.check(t).errors.length > 0, '등록 전에는 지적되어야 함');
+    engine.addUserWord('갑질');
+    assert.deepEqual(engine.check(t).errors, []);
+    assert.equal(engine.lookup('갑질').userDictionary, true);
+    engine.removeUserWord('갑질');
+    assert.ok(engine.check(t).errors.length > 0, '삭제 후에는 다시 지적되어야 함');
+  });
   await test('정확도 하한선(holdout): 정밀도 95% 이상, 재현율 80% 이상', () => {
     const lines = fs.readFileSync(path.join(here, 'holdout.tsv'), 'utf8').split(/\r?\n/).filter((l) => l && !l.startsWith('#'));
     let exp = 0, hit = 0, rep = 0;

@@ -101,6 +101,13 @@ export class WordChecker {
     if (joined !== w && this.hsOrLex(joined) && jamoDistance(w, joined) <= 3 && !this.#allomorphOnly(w, joined)) {
       return { suggestions: [joined], message: `"${joined}"(으)로 적어야 합니다.`, level: 'error', reason: 'normalize' };
     }
+    // 1-1) 형태소로 나눈 뒤 그대로 다시 붙여도 같은 꼴이고, 내용 형태소(줄기·명사)가 모두 사전에 있으면 통과
+    //      (켰다, 꺼져간다, 오늘따라). 오타는 Kiwi가 다른 꼴로 되돌리므로(됬다→됐다) 여기서 걸리지 않음
+    //      단, 조사·어미가 Kiwi 오타 사전의 이형태(엇→었 등, 높은 형태소 번호)로 분석되거나
+    //      보조 용언 앞에 어미가 빠진 분석(되+버리)이면 통과시키지 않음
+    const typoVariant = toks.some((t) => /^(E|J|XS)/.test(t.tag) && t.morphId > 150000);
+    const missingEnding = toks.some((t, i) => t.tag === 'VX' && i > 0 && !/^E/.test(toks[i - 1].tag));
+    if (!typoVariant && !missingEnding && joined === w && toks.length > 1 && toks.every((t) => this.morphOk(t) && (!/^(NN|MAG|XR)/.test(t.tag) || t.str.length >= 2))) return null;
     // 1-2) 어미 뒤에 붙은 보조사(관하여는, 하고는, 받아서도): 보조사를 떼고 다시 확인
     const firstJ = toks.findIndex((t, i) => i > 0 && /^J/.test(t.tag) && /^E/.test(toks[i - 1].tag) && toks.slice(i).every((x) => /^J/.test(x.tag)));
     if (firstJ > 0) {
